@@ -1,1 +1,1 @@
-https://github.com/agrj810/CarMode-iOS16-Source/releases/tag/ci-build-5
+https://github.com/agrj810/CarLink-MacProbe-25/releases/tag/carlink-only-build-9001
