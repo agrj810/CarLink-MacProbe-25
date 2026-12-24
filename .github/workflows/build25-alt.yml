@@ -1,0 +1,43 @@
+name: build25-alt
+on:
+  push:
+    branches: [alt]
+    paths:
+      - '.github/workflows/build25-alt.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - name: Checkout alt branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: alt
+      - name: Fetch source snapshot
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/xyxy2019/CarMode-Assets-25.git /tmp/car-src
+          rsync -a --exclude='.git' /tmp/car-src/ "$GITHUB_WORKSPACE/"
+          rm -f .github/workflows/probe.yml .github/workflows/build-ipa.yml
+          mkdir -p ci
+          echo "fetched $(date -u +%FT%TZ) alt" > ci/assets-fetched.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Import CarLink-only build25 cleaned source on alt' || true
+          git pull --rebase --autostash origin alt || true
+          git push origin HEAD:alt
+      - name: Build sign and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: 9001
+          BRANCH_NAME: alt
+          GITHUB_REF_NAME: alt
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
