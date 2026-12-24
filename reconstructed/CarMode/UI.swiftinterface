@@ -1,0 +1,136 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：UI 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - NetworkSettingsView  (64 条符号)
+struct NetworkSettingsView {
+  var body: some
+}
+
+
+// MARK: - LogView  (116 条符号)
+struct LogView {
+  var body: some
+  func removeTemporaryReport() -> ()
+}
+
+
+// MARK: - LogFileExporter  (51 条符号)
+struct LogFileExporter {
+  // 嵌套类型: Coordinator
+  var Coordinator.onCompletion: (Bool) -> ()
+  func makeUIViewController(context: UIViewControllerRepresentableContext<LogFileExporter>) -> UIDocumentPickerViewController
+}
+
+
+// MARK: - LogRedactor  (13 条符号)
+enum LogRedactor {
+  static func clean(_: String, secrets: [String]) -> String
+}
+
+
+// MARK: - Log  (0 条符号)
+class Log {
+}
+
+
+// MARK: - AppTheme  (64 条符号)
+enum AppTheme {
+  var title: String
+  func init(rawValue: String) -> AppTheme?
+  static var allCases: [AppTheme]
+  var rawValue: String
+}
+
+
+// MARK: - ColorResource  (33 条符号)
+struct ColorResource {
+}
+
+
+// MARK: - ImageResource  (24 条符号)
+struct ImageResource {
+}
+
+
+// MARK: - LicenseView  (18 条符号)
+struct LicenseView {
+  var body: some
+}
+
+
+// MARK: - Panel  (83 条符号)
+struct Panel {
+  var body: some
+}
+
+
+// MARK: - QRPage  (54 条符号)
+struct QRPage {
+  static func officialAccount(showsDone: Bool) -> QRPage
+  var body: some
+  func saveCode(at: URL) async -> ()
+  static var weChatURL: URL
+}
+
+
+// MARK: - ReleaseList  (16 条符号)
+struct ReleaseList {
+}
+
+
+// MARK: - UpdateSection  (69 条符号)
+struct UpdateSection {
+  var body: some
+  func formattedNotes(String) -> AttributedString
+}
+
+
+// MARK: - ShareSheet  (45 条符号)
+struct ShareSheet {
+  func makeUIViewController(context: UIViewControllerRepresentableContext<ShareSheet>) -> UIActivityViewController
+}
+
+
+// MARK: - TextPage  (40 条符号)
+struct TextPage {
+  var body: some
+}
+
+
+// MARK: - DiagnosticArchive  (14 条符号)
+enum DiagnosticArchive {
+  static func write(_: [String : Data], to: URL) throws -> URL
+  static var crcTable: [UInt32] with unmangled suffix ".0"
+}
+
+
+// MARK: - DiagnosticEvent  (82 条符号)
+struct DiagnosticEvent {
+  func encode(to: Encoder) throws -> ()
+  func init(from: Decoder) throws -> DiagnosticEvent
+}
+
+
+// MARK: - CarModeDiagnostics  (3 条符号)
+struct CarModeDiagnostics {
+}
+
+
+// MARK: - CarModeSession  (3 条符号)
+struct CarModeSession {
+}
+
+
+// MARK: - CarModeUpdates  (3 条符号)
+struct CarModeUpdates {
+}
+
+
+// MARK: - WiFiPasswordStore  (10 条符号)
+enum WiFiPasswordStore {
+  static func load(_: String, service: String) -> String
+}

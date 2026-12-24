@@ -1,0 +1,38 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：Core 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - DisplayFit  (63 条符号)
+enum DisplayFit {
+  var title: String
+  func init(rawValue: String) -> DisplayFit?
+  static var allCases: [DisplayFit]
+  var rawValue: String
+}
+
+
+// MARK: - DisplayOrientation  (63 条符号)
+enum DisplayOrientation {
+  var title: String
+  func init(rawValue: String) -> DisplayOrientation?
+  static var allCases: [DisplayOrientation]
+  var rawValue: String
+}
+
+
+// MARK: - DisplayResolution  (101 条符号)
+enum DisplayResolution {
+  var title: String
+  func init(from: Decoder) throws -> DisplayResolution
+  func init(rawValue: String) -> DisplayResolution?
+  static var allCases: [DisplayResolution]
+  var rawValue: String
+}
+
+
+// MARK: - ResourceBundleClass  (0 条符号)
+struct ResourceBundleClass {
+}

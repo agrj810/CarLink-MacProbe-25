@@ -1,0 +1,44 @@
+Third-party notices — CarMode CarLink-only
+==========================================
+
+This target contains CarPlay receiver and CarLink connectivity components derived
+from or referencing the projects below. Unrelated motorcycle dashboard, BMS,
+CarLife and browser-projection subsystems from earlier multi-mode builds have been
+removed from this target.
+
+1. CarWithin (AGPL-3.0)
+   Project: https://github.com/xmz28/CarWithin
+   Used for: CarPlay receiver core, iAP2 accessory session integration, and base
+   configuration/UI scaffolding. Original CarWithin attribution records are kept
+   in CarWithin-NOTICES.txt.
+
+2. PlayPort (GPL-3.0) / DiPlay / xcertplay (GPL-3.0)
+   Projects: https://github.com/youcci/playport
+             https://github.com/shihabal3amri/DiPlay
+             https://github.com/shilapi/xcertplay
+   Used for: MFiSAP, PairSetup (SRP-6a), PairVerify, ControlCipher, RTSP, screen,
+   event and audio wire layouts (adapted in CarWithin/TDSCarKitCore).
+   Sources/TDSCarKitCore files carry GPL-3.0-or-later terms.
+
+3. OpenXPlay-Stream (AGPL-3.0-only)
+   Project: https://github.com/OpenXPlay/OpenXPlay-Stream
+   Used for: oxp-core / oxp-media / oxp-clink CarLink direct protocol stack linked
+   through the carmode_link Rust C ABI, plus native CarLink pairing, media and
+   dual-voice/microphone bridging. Bundled dependency terms for oxp-clink remain
+   under OpenXPlay-Stream and its upstream dependencies.
+
+4. CabinPlay (AGPL-3.0-only)
+   Project: https://github.com/agrj810/Cabinplay_ios16
+   Copyright (C) 2026 CabinPlay.org
+   Used for: Geely brand button icon resource (VehicleIcons/geely.png, 192x192 PNG),
+   and reference for CarLink IDR pre-roll (instead of forceKeyFrame) and the
+   video-call-style static keep-alive PiP approach. The combined iOS target is
+   distributed under AGPL-3.0 terms consistent with these components.
+   (Geely logo trademark rights belong to Zhejiang Geely Holding Group / Geely Auto.)
+
+5. BigInt v5.4.0 (MIT)
+   Project: https://github.com/attaswift/BigInt
+   Sources are vendored under Sources/TDSCarKitCore/Vendor/BigInt and used by
+   PairSetup SRP-6a. MIT license text: ThirdParty/BigInt-LICENSE.md.
+
+Repository license texts are kept in LICENSE (GPL-3.0) and AGPL-3.0.txt.

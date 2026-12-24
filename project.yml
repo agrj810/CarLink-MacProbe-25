@@ -1,0 +1,54 @@
+name: CarMode
+options:
+  bundleIdPrefix: dev.carmode
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+targets:
+  CarMode:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Info-CarMode.plist"
+          - "*.entitlements"
+          - "*.xcconfig"
+          - "TDSCarKit-Bridging-Header.h"
+          - "DirectAccessoryTransport.h"
+      - path: Identity
+        type: folder
+        buildPhase: resources
+      - path: Sources/TDSCarKitCore
+      - path: Sources/CTDSCarKitCrypto
+        excludes:
+          - "Vendor/**"
+    scheme:
+      testTargets: []
+    configFiles:
+      Debug: App/CarLinkDirect.xcconfig
+      Release: App/CarLinkDirect.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: CarMode
+        PRODUCT_BUNDLE_IDENTIFIER: dev.carmode.carlink
+        INFOPLIST_FILE: App/Info-CarMode.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: App/TDSCarKit-Bridging-Header.h
+        CODE_SIGN_ENTITLEMENTS: ci/entitlements.plist
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(CARLINK_DIRECT_SWIFT_FLAGS)"
+        OTHER_LDFLAGS: "$(inherited) $(CARLINK_DIRECT_LINK_FLAGS)"
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/Sources/CTDSCarKitCrypto/include"
+        CLANG_ENABLE_MODULES: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        SWIFT_VERSION: "5.0"
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+        DEBUG_INFORMATION_FORMAT: dwarf

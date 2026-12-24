@@ -1,0 +1,20 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：CarLink 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - CarLinkOutput  (9 条符号)
+protocol CarLinkOutput {
+}
+
+
+// MARK: - CarLinkBluetooth  (11 条符号)
+struct CarLinkBluetooth {
+}
+
+
+// MARK: - CarLinkMusic  (3 条符号)
+struct CarLinkMusic {
+}
