@@ -1,1 +1,1 @@
-07ad51be42d198ddb1160ecc96f081eac01191b9195e44b49cc3bad9bab3cc7b  CarMode-iOS16-CI.ipa
+345a713f76c812012bdd5c718333411ff07c32f8532b6daa87abbf2681f5e83b  CarMode-CarLinkOnly-iOS16.ipa

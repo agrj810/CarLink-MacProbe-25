@@ -1,0 +1,211 @@
+lang -x c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.o
+
+ScanDependencies /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/DirectAccessoryTransport.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    
+    Using response file: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/DirectAccessoryTransport.m -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.o
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-BAUJWIC3CM0EVM7VED4KIW8I.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-BAUJWIC3CM0EVM7VED4KIW8I.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-2A5ECYLBYT13AHVXWKVXCVRJQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-2A5ECYLBYT13AHVXWKVXCVRJQ.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-6635KVJ5XWPIG3KON95Z6ZXJV.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-6635KVJ5XWPIG3KON95Z6ZXJV.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-8I12548LY8WOLKX6D6LKXAPT1.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-8I12548LY8WOLKX6D6LKXAPT1.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-66O72MHLN6KM0RQSG3213FUSM.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-66O72MHLN6KM0RQSG3213FUSM.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-F37DGU9PPBB052YWZHT1ER1X0.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-F37DGU9PPBB052YWZHT1ER1X0.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-EMM7W0TJDK7GLR6PRPEU8R1C4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-EMM7W0TJDK7GLR6PRPEU8R1C4.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-7E3MHFCVV3P6OIQBJ90GKS4GB.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-7E3MHFCVV3P6OIQBJ90GKS4GB.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-8NLHU8RMXLRFA0C8HQ8BZU2WB.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-8NLHU8RMXLRFA0C8HQ8BZU2WB.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-6FCEP74QW1PA337OJPDNHLSIS.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-6FCEP74QW1PA337OJPDNHLSIS.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-BT0ATFWGQIZAZ9KLZ92QEEROP.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-BT0ATFWGQIZAZ9KLZ92QEEROP.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-8EIWCIB99CGKL1KWPS0X582P3.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-8EIWCIB99CGKL1KWPS0X582P3.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-7RRI3JTK6KD4L31K4BR58HCNH.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-7RRI3JTK6KD4L31K4BR58HCNH.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-3Q00UNSVRA8OT6G909HOPXJUI.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-3Q00UNSVRA8OT6G909HOPXJUI.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-1NUMJV3ELEUR89SOV4G86ETH4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-1NUMJV3ELEUR89SOV4G86ETH4.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-E59GEMYT63KPV69BBU2PJDYKX.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-E59GEMYT63KPV69BBU2PJDYKX.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-EDSZ6D8CM4KQVOAIW7P34ELVB.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-EDSZ6D8CM4KQVOAIW7P34ELVB.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-CISWMROGND21L3CR7KSYN8ZY3.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-CISWMROGND21L3CR7KSYN8ZY3.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-4691OGBHVONSESKP4G85CF15A.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-4691OGBHVONSESKP4G85CF15A.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-4F1GIOT6HARKB3YY5ZGDJQVZP.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-4F1GIOT6HARKB3YY5ZGDJQVZP.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-DI78T3TSNTRFTZTQ0C7XUMU75.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-DI78T3TSNTRFTZTQ0C7XUMU75.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-3BN6KOEJOB9K7P6VH8BAF3D7C.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-3BN6KOEJOB9K7P6VH8BAF3D7C.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-C5Y0L1VJE0QZ2DKKAG11T5Q53.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-C5Y0L1VJE0QZ2DKKAG11T5Q53.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-89AH81ZEIP2PUM789RLQQNL7.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-89AH81ZEIP2PUM789RLQQNL7.scan
+
+CompileC /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    
+    Using response file: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/TDSCarKitCrypto.o
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-2L9E1DD8N75JKD0XNQKF8O1T9.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-2L9E1DD8N75JKD0XNQKF8O1T9.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-DF1XLV3557C1O2OW3EYQFKVNQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-DF1XLV3557C1O2OW3EYQFKVNQ.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9R8NSLK5KV92KJXZ0SFSSLXLT.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9R8NSLK5KV92KJXZ0SFSSLXLT.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-34240RED2WJHFGNPZG02VIVEE.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-34240RED2WJHFGNPZG02VIVEE.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-BQ3U3W3MP9ZNY2Z3H4M8HJR55.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-BQ3U3W3MP9ZNY2Z3H4M8HJR55.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-BLZCD0EYIN9YKH585ES9TO7ND.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-BLZCD0EYIN9YKH585ES9TO7ND.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-7EJ64VFI5SX9EO00DA1C5AA1E.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-7EJ64VFI5SX9EO00DA1C5AA1E.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-AU9M73MPIBSWQZZE1YUD7502.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-AU9M73MPIBSWQZZE1YUD7502.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-2KLGG4O895CWKY8I0WA1VNMYY.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-2KLGG4O895CWKY8I0WA1VNMYY.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-8I65Y0FT32Y6O8ITTF4K6UASX.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-8I65Y0FT32Y6O8ITTF4K6UASX.scan
+
+CompileC /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/DirectAccessoryTransport.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    
+    Using response file: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/DirectAccessoryTransport.m -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/DirectAccessoryTransport.o
+
+Ld /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/CarMode normal (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos -F/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos -filelist /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode.swiftmodule @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode-linker-args.resp /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/.local/carlink-direct/target/aarch64-apple-ios/release/libcarmode_link.a -Wl,-u,_cm_link_request_receiver_home -lresolv -liconv -framework Security -framework SystemConfiguration -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/CarMode
+
+CopySwiftLibs /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/CarMode --scan-folder /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Frameworks --scan-folder /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/PlugIns --scan-folder /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/SystemExtensions --scan-folder /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Extensions --platform iphoneos --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name CarMode --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier dev.carmode.carlink --output /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/CarMode --dependency-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode_dependency_info.dat --stringsdata-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode.SwiftFileList --metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/CarMode.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/CarMode.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/Objects-normal/arm64/CarMode.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 09:52:25.692 appintentsmetadataprocessor[22402:60334] Starting appintentsmetadataprocessor export
+2026-12-24 09:52:25.771 appintentsmetadataprocessor[22402:60334] Writing Metadata.appintents
+2026-12-24 09:52:25.771 appintentsmetadataprocessor[22402:60334] Metadata root: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Metadata.appintents
+
+AppIntentsSSUTraining (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Info.plist --temp-dir-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/ssu --bundle-id dev.carmode.carlink --product-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app --extracted-metadata-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Metadata.appintents --metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/CarMode.DependencyMetadataFileList --source-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Info.plist --archive-ssu-assets
+2026-12-24 09:52:25.848 appintentsnltrainingprocessor[22403:60337] Parsing options for appintentsnltrainingprocessor
+2026-12-24 09:52:25.849 appintentsnltrainingprocessor[22403:60337] Starting AppIntents SSU YAML Generation
+2026-12-24 09:52:25.874 appintentsnltrainingprocessor[22403:60337] Training '${+applicationName} 启动本机 CarPlay' for en
+2026-12-24 09:52:25.875 appintentsnltrainingprocessor[22403:60337] Training '${+applicationName} 启动本机 CarPlay' for zh-Hans
+2026-12-24 09:52:25.875 appintentsnltrainingprocessor[22403:60337] Training '${+applicationName} 停止 CarPlay' for en
+2026-12-24 09:52:25.875 appintentsnltrainingprocessor[22403:60337] Training '${+applicationName} 停止 CarPlay' for zh-Hans
+2026-12-24 09:52:25.875 appintentsnltrainingprocessor[22403:60337] Training Negative Phrases '' for en
+2026-12-24 09:52:25.875 appintentsnltrainingprocessor[22403:60337] Training Negative Phrases '' for zh-Hans
+2026-12-24 09:52:25.878 appintentsnltrainingprocessor[22403:60337] Application name 'CarMode CarLink' for en
+2026-12-24 09:52:25.879 appintentsnltrainingprocessor[22403:60337] Application name 'CarMode CarLink' for zh-Hans
+2026-12-24 09:52:25.901 appintentsnltrainingprocessor[22403:60337] Generated AppIntents SSU YAML files in file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/CarMode.build/Release-iphoneos/CarMode.build/ssu/
+2026-12-24 09:52:25.901 appintentsnltrainingprocessor[22403:60337] Copied AppIntents SSU YAML files to file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archiving zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 2 locales/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/en.lproj/nlu.appintents
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/zh-Hans.lproj/nlu.appintents
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
+
+
+RegisterExecutionPolicyException /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    builtin-RegisterExecutionPolicyException /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app
+
+Validate /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    builtin-validationUtility /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app (in target 'CarMode' from project 'CarMode')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    /usr/bin/touch -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/CarMode.app
+
+** BUILD SUCCEEDED **
+
