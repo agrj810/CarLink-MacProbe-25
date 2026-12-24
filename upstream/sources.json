@@ -1,0 +1,83 @@
+{
+  "baseline": "CarMode 5.0 (build 53) IPA, bundle id dev.carmode.ios",
+  "note": "ref/commit 为还原时核对过的上游版本；'verified'=true 表示本轮实际克隆并比对过。原包 THIRD_PARTY_NOTICES 中 OpenXPlay-Stream 的 5d1bbb2 在公开仓库已找不到（仓库近期有改名/改写），故取当前可见 HEAD。",
+  "upstreams": [
+    {
+      "name": "CarWithin",
+      "url": "https://github.com/xmz28/CarWithin",
+      "ref": "v1.1.2",
+      "commit": "ffc00a1409a19f1339804aefcafa33602ce229ad",
+      "license": "AGPL-3.0",
+      "verified": true,
+      "role": "摩托车仪表投屏子系统、无线 CarLife 输出、CarPlay 接收端核心（TDSCarKitCore）"
+    },
+    {
+      "name": "CarWithin-pxc",
+      "url": "https://github.com/xmz28/CarWithin",
+      "commit": "1569d2e2f80d884b978087639747cfea14de4200",
+      "license": "AGPL-3.0",
+      "verified": true,
+      "role": "PxcConnection.swift（钱江 600RS 双通道心跳）的后续上游版本"
+    },
+    {
+      "name": "OpenXPlay-Stream",
+      "url": "https://github.com/OpenXPlay/OpenXPlay-Stream",
+      "commit": "fd4fc810619ea6c1bf620876b661b359c2892588",
+      "license": "AGPL-3.0",
+      "verified": true,
+      "role": "oxp-core / oxp-media / oxp-clink（Rust，无线 CarLink）",
+      "note": "原 NOTICE 的 5d1bbb24be4a3920ce3fbb077de7d0f7e4df7791 已不在远端历史中"
+    },
+    {
+      "name": "HondaCarlifeToCarplay",
+      "url": "https://github.com/huaungwj/HondaCarlifeToCarplay",
+      "commit": "667481a851c9",
+      "license": "AGPL-3.0",
+      "verified": false,
+      "role": "有线 CarLife：帧格式、握手、USB 音频启动",
+      "note": "NOTICE 中为短 hash 667481a"
+    },
+    {
+      "name": "DashCast.Ford",
+      "url": "https://github.com/ccb6d/DashCast.Ford",
+      "commit": "0638622f2468",
+      "license": "GPL-3.0-or-later",
+      "verified": false,
+      "role": "亿连 EasyConn PXC 转码（App/InstrumentVideoTranscoder.swift）",
+      "note": "NOTICE 中为短 hash 0638622"
+    },
+    {
+      "name": "playport",
+      "url": "https://github.com/youcci/playport",
+      "commit": "9a0882dd0ffe",
+      "license": "GPL-3.0",
+      "verified": false,
+      "role": "MFiSAP / PairSetup / ScreenStream / AudioStream 等（CarWithin 内已含 Swift 改编）"
+    },
+    {
+      "name": "DiPlay",
+      "url": "https://github.com/shihabal3amri/DiPlay",
+      "commit": "bf1238ee49dd",
+      "license": "GPL-3.0",
+      "verified": false,
+      "role": "同上（DiPlay 来源）"
+    },
+    {
+      "name": "xcertplay",
+      "url": "https://github.com/shilapi/xcertplay",
+      "commit": "1298fb35e29e",
+      "license": "GPL-3.0",
+      "verified": false,
+      "role": "同上（xcertplay 来源）"
+    },
+    {
+      "name": "BigInt",
+      "url": "https://github.com/attaswift/BigInt",
+      "ref": "v5.4.0",
+      "commit": "88071df9f27361b52d92f9acea85e8b658af8183",
+      "license": "MIT",
+      "verified": false,
+      "role": "SRP-6a 大整数运算（CarMode NOTICE 引用）"
+    }
+  ]
+}

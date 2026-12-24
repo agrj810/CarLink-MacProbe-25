@@ -1,0 +1,105 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：Bike 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - BikeConfiguration  (92 条符号)
+struct BikeConfiguration {
+  static func load(_: BikeProfile, from: NSUserDefaults) -> BikeConfiguration
+  func save(_: BikeProfile, to: NSUserDefaults) throws -> ()
+  static func forget(_: BikeProfile, from: NSUserDefaults) -> ()
+  func issue(for: BikeProfile, password: String) -> String?
+  func encode(to: Encoder) throws -> ()
+  func init() -> BikeConfiguration
+  func init(from: Decoder) throws -> BikeConfiguration
+}
+
+
+// MARK: - BikeEasyConnDiscovery  (49 条符号)
+class BikeEasyConnDiscovery {
+  var browser: NSNetServiceBrowser
+  var services: [NSNetService]
+  var result: BikeEasyConnDiscovery.Endpoint?
+  var completed: OS_dispatch_semaphore
+  var expected: String?
+  var decodesVogeTXT: Bool
+  func __allocating_init(expected: String?, decodesVogeTXT: Bool) -> BikeEasyConnDiscovery
+  static func find(expected: String?, timeout: Double, decodesVogeTXT: Bool) -> BikeEasyConnDiscovery.Endpoint?
+  func netServiceDidResolveAddress(NSNetService) -> ()
+}
+
+
+// MARK: - BikeEngine  (4 条符号)
+struct BikeEngine {
+}
+
+
+// MARK: - BikeNetworkView  (101 条符号)
+struct BikeNetworkView {
+  func init(session: CarModeSession, bike: BikeProfile) -> BikeNetworkView
+  var body: some
+  func save(join: Bool) -> ()
+}
+
+
+// MARK: - BikePickerView  (37 条符号)
+struct BikePickerView {
+  func normalized(String) -> String
+  var matches: [(brand: String, bikes: [BikeProfile])]
+  var body: some
+  func init(session: CarModeSession) -> BikePickerView
+}
+
+
+// MARK: - BikePickere11V  (0 条符号)
+struct BikePickere11V {
+}
+
+
+// MARK: - BikeProfile  (82 条符号)
+enum BikeProfile {
+  var groups: [(brand: String, profiles: [BikeProfile])]
+  var selectionKey: String
+  static func selected(in: NSUserDefaults) -> BikeProfile?
+  var id: String
+  var keychainService: String
+  var title: String
+  var motorcycle: MotorcycleProfile?
+  var size: VideoSize
+  var needsBluetoothSelection: Bool
+  var automaticBluetooth: Bool
+  var twoPorts: Bool
+  var videoPortEditable: Bool
+  var requiresAudio: Bool
+  var presetAddress: String
+  var experimental: Bool
+  var guidance: String
+  func hash(into: inout Hasher) -> ()
+  var hashValue: Int
+  static var selectionKey: String
+  static var all: [BikeProfile]
+}
+
+
+// MARK: - InstrumentQRScanner  (73 条符号)
+struct InstrumentQRScanner {
+  // 嵌套类型: Camera
+  var Camera.completion: ((Result<String, Error>) -> ())?
+  var Camera.work: OS_dispatch_queue
+  var Camera.capture: AVCaptureSession
+  var Camera.preview: AVCaptureVideoPreviewLayer?
+  func init(completion: (Result<String, Error>) -> ()) -> InstrumentQRScanner
+}
+
+
+// MARK: - Brand  (6 条符号)
+struct Brand {
+  static var background: Color with unmangled suffix ".0"
+  static var ink: Color with unmangled suffix ".0"
+  static var blue: Color with unmangled suffix ".0"
+  static var card: Color
+  static var line: Color with unmangled suffix ".0"
+  static var muted: Color with unmangled suffix ".0"
+}

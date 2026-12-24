@@ -1,0 +1,292 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：Projection 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - BrowserProjection  (134 条符号)
+class BrowserProjection {
+  var onAddress: ((String?) -> ())?
+  var onFailure: ((String) -> ())?
+  var onPeer: ((Bool, Bool) -> ())?
+  var onLog: ((String) -> ())?
+  var onStart: (() -> ())?
+  var onViewport: ((VideoSize) -> ())?
+  var onRefit: (() -> ())?
+  var onDimensions: ((Int, Int) -> ())?
+  var onKeyframe: (() -> ())?
+  var onSourceReady: (() -> ())?
+  var onTouch: ((Double, Double, Bool) -> ())?
+  var host: String
+  var usesJPEG: Bool
+  var backgrounded: Bool
+  var peer: NWConnection?
+  var grant: String?
+  var reservedUntil: Date
+  var jpegRetry: Dispatch.DispatchWorkItem?
+  var jpegEncoder: BrowserJPEGEncoder?
+  var firstVideoSentAt: Double?
+  var firstVideoReceived: Bool
+  var loggedJPEGDisplayFailure: Bool
+  var touch: (Double, Double)?
+  var needsIDR: Bool
+  var rendered: Bool
+  var epoch: String
+  var sps: Data?
+  var pps: Data?
+  var sourceReady: Bool
+  var canRetryH264: Bool
+  var retryH264OnKeyframe: Bool
+  var http: NWListener?
+  var socket: NWListener?
+  var clients: [ObjectIdentifier : NWConnection]
+  var audioPeer: NWConnection?
+  var audioKey: String?
+  var separateAudio: Bool
+  var audioPendingBytes: Int
+  var audioSent: Int
+  var audioDrops: Int
+  var handoffDrops: Int
+  var lastAudioReport: Date
+  var generation: String
+  var httpPort: UInt16?
+  var socketPort: UInt16?
+  var phase: String
+  var message: String
+  var refitAvailable: Bool
+  var audioEnabled: Bool
+  var audioWanted: Bool
+  var jpegFailures: Int
+  var pendingBytes: Int
+  var peerConnectedAt: Double
+  var lastRequest: Date
+  var lastHeartbeat: Date
+  var lastBackgroundReport: Date
+  var heartbeat: OS_dispatch_source_timer?
+  var assets: URL
+  var reconnectWindow: Double
+  var awaitingOriginalPeer: Bool
+  func resetVideo(clearFormat: Bool) -> ()
+  func __allocating_init(host: String, assets: URL) -> BrowserProjection
+  func init(host: String, assets: URL) -> BrowserProjection
+  func start() throws -> ()
+  func stop() -> ()
+  func accept(_: NWConnection, websocket: Bool) -> ()
+  func requestKeyframe() -> ()
+  func update(phase: String, message: String, audio: Bool, refitAvailable: Bool) -> ()
+  func sendState() -> ()
+  func openMenu() -> ()
+  func endProjection() -> ()
+  func reject(_: NWConnection, _: String, released: Bool) -> ()
+  func detach(NWConnection) -> ()
+  func respond(NWConnection, String, String, Data) -> ()
+  func switchToJPEG([String : Any]) -> ()
+  func reportAudio([String : Any]) -> ()
+  func handleTouch([String : Any]) -> ()
+  func video(H264AccessUnit) -> ()
+  func sendMedia(Data) -> ()
+  func audio(_: Data, skippedBeforeSend: Int) -> ()
+  static var reconnectWindow: Double
+  static var pagePort: NWEndpoint.Port
+}
+
+
+// MARK: - BrowserJPEGEncoder  (31 条符号)
+class BrowserJPEGEncoder {
+  var queue: OS_dispatch_queue
+  var sps: Data
+  var pps: Data
+  var format: CMFormatDescriptionRef?
+  var decoder: VTDecompressionSessionRef?
+  var backgrounded: Bool
+  var context: CIContext?
+  var colorSpace: CGColorSpaceRef
+  var nextImage: Double
+  var pendingFrames: Int
+  var pendingBytes: Int
+  func __allocating_init(sps: Data, pps: Data, backgrounded: Bool) -> BrowserJPEGEncoder
+  func init(sps: Data, pps: Data, backgrounded: Bool) -> BrowserJPEGEncoder
+  func setBackgrounded(Bool) -> ()
+  func enqueue(_: [Data], size: Int, completion: (Result<Data?, Error>) -> ()) -> Bool
+}
+
+
+// MARK: - BrowserBackgroundAudio  (39 条符号)
+class BrowserBackgroundAudio {
+  var onLog: (String) -> ()
+  var interrupted: Bool
+  var servicesAvailable: Bool
+  var player: AVAudioPlayer?
+  var owner: UUID?
+  var stopped: Bool
+  var playbackStatus: String
+  func __allocating_init(onLog: (String) -> ()) -> BrowserBackgroundAudio
+  func start() -> ()
+  func release() -> ()
+  func stop() -> ()
+  func interruption(Notification) -> ()
+  func resumeIfNeeded() -> ()
+  static var silentWAV: Data with unmangled suffix ".0"
+  static var silentWAV: Data with unmangled suffix ".1"
+}
+
+
+// MARK: - ProjectionOutput  (56 条符号)
+enum ProjectionOutput {
+  var menuOptions: [ProjectionOutput]
+  var isCarLife: Bool
+  var title: String
+  static var menuOptions: [ProjectionOutput]
+}
+
+
+// MARK: - ProjectionRoute  (22 条符号)
+struct ProjectionRoute {
+}
+
+
+// MARK: - ProjectionTouchRouter  (71 条符号)
+struct ProjectionTouchRouter {
+  func init(size: VideoSize) -> ProjectionTouchRouter
+  func update(from: ProjectionTouchRouter.Source, at: CGPoint, down: Bool, canBegin: Bool) -> ProjectionTouchRouter.Report?
+  func cancelContact() -> ProjectionTouchRouter.Report?
+}
+
+
+// MARK: - SessionGate  (26 条符号)
+struct SessionGate {
+  var active: Bool
+  func init() -> SessionGate
+  func begin() -> UUID
+  func end() -> ()
+  func accepts(UUID) -> Bool
+  var token: UUID
+}
+
+
+// MARK: - LivePictureIn  (0 条符号)
+struct LivePictureIn {
+}
+
+
+// MARK: - LivePictureInPicture  (65 条符号)
+struct LivePictureInPicture {
+  var onError: ((String) -> ())?
+  var onState: ((String) -> ())?
+  var onPause: ((Bool) -> ())?
+  var onRestore: (() -> Bool)?
+  var onStop: (() -> ())?
+  var starting: Bool
+  var controller: AVPictureInPictureController?
+  var audioReady: Bool
+  var audioOwner: UUID
+  var observation: NSKeyValueObservation?
+  var requested: Bool
+  var paused: os.OSAllocatedUnfairLock<Bool>
+  var timeout: Dispatch.DispatchWorkItem?
+  var presenting: Bool
+  var canStartAutomatically: Bool
+  func __allocating_init(layer: AVSampleBufferDisplayLayer, automatic: Bool) -> LivePictureInPicture
+  func init(layer: AVSampleBufferDisplayLayer, automatic: Bool) -> LivePictureInPicture
+  func startIfReady() -> ()
+  func start() -> ()
+  func invalidate() -> ()
+}
+
+
+// MARK: - Surface  (0 条符号)
+class Surface {
+}
+
+
+// MARK: - SurfaceHost  (13 条符号)
+struct SurfaceHost {
+  var surface: H264Surface
+}
+
+
+// MARK: - SurfaceView  (47 条符号)
+struct SurfaceView {
+  func makeUIView(context: UIViewRepresentableContext<SurfaceView>) -> SurfaceHost
+}
+
+
+// MARK: - H264AccessUnit  (19 条符号)
+struct H264AccessUnit {
+  func init(annexB: Data) throws -> H264AccessUnit
+  static func nalType(Data) -> UInt8
+}
+
+
+// MARK: - H264DeliveryBuffer  (44 条符号)
+struct H264DeliveryBuffer {
+  func init(maxUnits: Int, maxBytes: Int) -> H264DeliveryBuffer
+  var isEmpty: Bool
+  func append(H264AccessUnit) -> Bool
+  func pop() -> H264DeliveryBuffer.Event?
+  func reset(interrupted: Bool) -> ()
+}
+
+
+// MARK: - H264Sample  (10 条符号)
+enum H264Sample {
+  static func format(sps: Data, pps: Data) throws -> CMFormatDescriptionRef
+  static func make(picture: [Data], format: CMFormatDescriptionRef, presentationTime: CMTime) throws -> CMSampleBufferRef
+}
+
+
+// MARK: - VideoSize  (76 条符号)
+struct VideoSize {
+  var height: Int
+  var title: String
+  func needsAspectRefit(to: VideoSize) -> Bool
+  static func __derived_struct_equals(VideoSize, VideoSize) -> Bool
+  func encode(to: Encoder) throws -> ()
+  func init(from: Decoder) throws -> VideoSize
+  func init(width: Int, height: Int) -> VideoSize
+  var width: Int
+}
+
+
+// MARK: - PreviewTouchGesture  (25 条符号)
+struct PreviewTouchGesture {
+  var finger: UITouch?
+  var lastPoint: CGPoint?
+  func shouldBeRequiredToFail(by: UIGestureRecognizer) -> Bool
+  func releaseContact() -> ()
+  func init(target: Any?, action: ObjectiveC.Selector?) -> PreviewTouchGesture
+}
+
+
+// MARK: - MotorcycleOutputAdapter  (68 条符号)
+class MotorcycleOutputAdapter {
+  var profile: BikeProfile
+  var video: MotorcycleVideo
+  var engine: BikeEngine?
+  var generation: UUID
+  var stopped: Bool
+  var network: BikeConfiguration
+  var local: String
+  var event: (MotorcycleOutputAdapter.Event) -> ()
+  func __allocating_init(profile: BikeProfile, network: BikeConfiguration, local: String, event: (MotorcycleOutputAdapter.Event) -> ()) -> MotorcycleOutputAdapter
+  func start() -> ()
+  func open() -> ()
+  func append(H264AccessUnit) -> Bool
+  func gap() -> ()
+  func interrupt() -> ()
+  func stop() -> ()
+}
+
+
+// MARK: - MotorcycleVideo  (18 条符号)
+struct MotorcycleVideo {
+  func gap() -> ()
+  func packet(H264AccessUnit) -> (data: Data, keyframe: Bool)?
+  func init() -> MotorcycleVideo
+}
+
+
+// MARK: - ZeehoVideo  (0 条符号)
+struct ZeehoVideo {
+}

@@ -1,0 +1,159 @@
+// ---------------------------------------------------------------------------
+// CarMode 源码还原 · 声明级接口草稿：EasyConn 子系统
+// 由 tools/gen_skeleton.py 从 CarMode 5.0 二进制符号表自动生成，请勿手改。
+// 仅包含类型名 / 存储属性 / 方法签名，没有函数体，不可直接编译。
+// ---------------------------------------------------------------------------
+
+
+// MARK: - EasyConnOutput  (209 条符号)
+class EasyConnOutput {
+  // 嵌套类型: Channel
+  var onState: ((String) -> ())?
+  var onDiagnostic: ((String) -> ())?
+  var onFailure: ((String) -> ())?
+  var onFormat: ((EasyConnWire.Capture) -> ())?
+  var onSending: ((Bool) -> ())?
+  var onTouch: ((CGPoint, Bool) -> ())?
+  var onKeyframeRequest: (() -> ())?
+  var queue: OS_dispatch_queue
+  var localAddress: String
+  var peerAddress: String
+  var invitationPort: UInt16
+  var started: Bool
+  var running: Bool
+  var listeners: [UInt16 : NWListener]
+  var readyPorts: Set<UInt16>
+  var channels: [UUID : EasyConnOutput.Channel]
+  var channelNumber: Int
+  var invitation: NWConnection?
+  var invitationBuffer: Data
+  var invitationAccepted: Bool
+  var playbackStarted: Bool
+  var formatDelivered: Bool
+  var capture: EasyConnWire.Capture?
+  var heartbeat: OS_dispatch_source_timer?
+  var musicInputLock: NSLock
+  var pendingMusicBytes: Int
+  var droppedMusicInputFrames: Int
+  var musicChannel: EasyConnOutput.Channel?
+  var musicSequence: UInt32
+  var Channel.connection: NWConnection
+  var Channel.port: UInt16
+  var Channel.number: Int
+  var Channel.buffer: Data
+  var Channel.role: UInt32?
+  var Channel.pending: Int
+  var Channel.lastReceived: UInt32?
+  var Channel.lastSent: UInt32?
+  var Channel.receivedCommands: Set<UInt32>
+  var Channel.sentCommands: Set<UInt32>
+  var musicSource: UUID?
+  var musicState: EasyConnOutput.MusicState
+  var musicBuffer: Data
+  var musicTimer: OS_dispatch_source_timer?
+  var musicFirstInput: UInt64
+  var musicLastInput: UInt64
+  var musicEndDeadline: UInt64?
+  var musicPacing: Bool
+  var musicStats: EasyConnOutput.MusicStatistics
+  var inputLock: NSLock
+  var input: H264DeliveryBuffer
+  var drainScheduled: Bool
+  var videoQueue: OS_dispatch_queue
+  var transcoder: EasyConnTranscoder?
+  var sps: Data?
+  var pps: Data?
+  var sourceFormat: CMFormatDescriptionRef?
+  var sourceVideoSize: VideoSize?
+  var encoded: [Data]
+  var encodedBytes: Int
+  var awaitingIDR: Bool
+  var sending: Bool
+  var videoRevision: UUID
+  var activeTouch: (point: CGPoint, controlSlot: UInt16?)??
+  func __allocating_init(localAddress: String, peerAddress: String, invitationPort: UInt16) -> EasyConnOutput
+  func init(localAddress: String, peerAddress: String, invitationPort: UInt16) -> EasyConnOutput
+  func start() -> ()
+  func listen(_: UInt16, attempt: Int) throws -> ()
+  func stop() -> ()
+  func close() -> ()
+  func finishMusic() -> ()
+  func resetVideo(clearFormat: Bool) -> ()
+  func invite() -> ()
+  func accept(_: NWConnection, port: UInt16) -> ()
+  func readInvitation(NWConnection) -> ()
+  func deliverFormat() -> ()
+  func read(UUID) -> ()
+  func channelFailed(_: EasyConnOutput.Channel, cause: String, message: String?) -> ()
+  func send(_: Data, to: EasyConnOutput.Channel, command: UInt32?, marksVideo: Bool) -> ()
+  func handleBusiness(EasyConnWire.Packet, EasyConnOutput.Channel) throws -> ()
+  func handleControl(EasyConnWire.Packet, EasyConnOutput.Channel) throws -> ()
+  func tickMusic() -> ()
+  func handleTouch(EasyConnWire.Touch) -> ()
+  func startMusicIfReady() -> ()
+  func appendMusic(_: Data, source: UUID, first: Bool) -> ()
+  func endMusic(source: UUID) -> ()
+  func reportMusic(now: UInt64) -> ()
+  func append(H264AccessUnit) -> ()
+  func scheduleDrain() -> ()
+  func resumeVideo() -> ()
+  func drain() -> ()
+  func enqueueFrame(EasyConnOutput.EncodedFrame) -> ()
+  static var workerQueue: OS_dispatch_queue
+  static var musicBufferLimit: Int with unmangled suffix ".0"
+  static var musicBytesPerMillisecond: Int with unmangled suffix ".0"
+  static var musicPrebuffer: Int with unmangled suffix ".0"
+  static var musicPendingLimit: Int with unmangled suffix ".0"
+  static var musicSilence: Data with unmangled suffix ".0"
+  static var musicSilence: Data with unmangled suffix ".1"
+}
+
+
+// MARK: - EasyConnTranscoder  (103 条符号)
+class EasyConnTranscoder {
+  // 嵌套类型: DecodedFrame, EncodedFrame
+  var decoder: VTDecompressionSessionRef?
+  var encoder: VTCompressionSessionRef?
+  var inputFormat: CMFormatDescriptionRef?
+  var epoch: CMTime?
+  var lastOutputTime: CMTime?
+  var forceIDR: Bool
+  var target: EasyConnTranscoder.Target
+  var needsInputKeyframe: Bool
+  var ($__lazy_storage_$_context in _CF2AC8E06125DFAACD2707CA238CA39B): CIContext?
+  var DecodedFrame.status: Int32
+  var DecodedFrame.image: CVBufferRef?
+  var EncodedFrame.signal: OS_dispatch_semaphore
+  var EncodedFrame.status: Int32
+  var EncodedFrame.sample: CMSampleBufferRef?
+  func __allocating_init(capture: EasyConnWire.Capture) -> EasyConnTranscoder
+  var context: CIContext
+  func reset() -> ()
+  func requestKeyframe() -> ()
+  func process(_: CMSampleBufferRef, keyframe: Bool) throws -> (sample: CMSampleBufferRef, keyframe: Bool)?
+  func createEncoder() throws -> ()
+}
+
+
+// MARK: - EasyConnWire  (145 条符号)
+enum EasyConnWire {
+  var invitationPort: UInt16
+  var businessPort: UInt16
+  var controlPort: UInt16
+  var videoPort: UInt16
+  var discoveryType: String
+  var maxFrame: Int
+  static func little(_: UInt32, count: Int) -> Data
+  static func business(_: UInt32, _: Data, extra: UInt32) -> Data
+  static func control(UInt32, Data) -> Data
+  static func next(_: inout Data, business: Bool) throws -> EasyConnWire.Packet?
+  static func touch(Data) -> EasyConnWire.Touch?
+  static func controlTouch(Data) -> EasyConnWire.Touch?
+  static func accepted(Data) -> Bool
+  static var invitationPort: UInt16
+  static var businessPort: UInt16
+  static var controlPort: UInt16
+  static var videoPort: UInt16
+  static var discoveryType: String
+  static var maxFrame: Int
+}
