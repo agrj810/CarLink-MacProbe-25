@@ -1,10 +1,9 @@
-run=5
-result=success
-commit=a793642dbef4ebd9d127b0d8bcc1b65d5692ee9a
-branch=carmode-source
-date_utc=2026-12-16T02:54:29Z
-runner=Darwin chi22-dq252-77bddb67-cd58-47e6-aac5-298c74ab2dee-C2EA7FADFB36.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64
-xcode=Xcode 16.4 Build version 16F6 
+run=1
+result=running
+commit=ee23e110ae26e508bc95d9c3716d845b4bb8e06d
+branch=main
+date_utc=2026-12-24T09:38:54Z
+runner=Darwin sjc20-av655-fd731ca1-a954-46cb-bf4f-0370b2bc53a6-666D80A6C889.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:33:09 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_X86_64 x86_64
+xcode=Xcode 26.6 Build version 17F113 
 ipa_sha256=07ad51be42d198ddb1160ecc96f081eac01191b9195e44b49cc3bad9bab3cc7b  CarMode-iOS16-CI.ipa
 release=https://github.com/agrj810/CarMode-iOS16-Source/releases/tag/ci-build-5
-errors_head=** BUILD FAILED **|/Users/runner/work/CarMode-iOS16-Source/CarMode-iOS16-Source/App/BrowserJPEGEncoder.swift:116:25: error: value of type 'H264AccessUnit' has no member 'annexBNALUnits'|/Users/runner/work/CarMode-iOS16-Source/CarMode-iOS16-Source/App/BrowserJPEGEncoder.swift:89:26: error: type 'VTDecodeFrameFlags.ArrayLiteralElement' (aka 'VTDecodeFrameFlags') has no case 'enableAsynchronousDecompression', but it does have a case named '_EnableAsynchronousDecompression'; if 'enableAsynchronousDecompression' worked before, a recent change to the underlying C enum may have affected how prefixes are stripped from its case names|
