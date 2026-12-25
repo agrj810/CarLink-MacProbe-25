@@ -465,7 +465,7 @@ private func receive(_ connection: NWConnection, id: UUID, state: SessionState,
                         let plaintext = try state.cipher?.receive(input) ?? input
                         guard let request = try state.parser.append(plaintext, maximumRequests: 1).first else { break }
                         self.log(CWL("{1} {2} [{3} 字节]", [String(describing: request.method), String(describing: request.target.prefix(100)), String(describing: request.body.count)]))
-                        let response = try self.respond(request, state: state, configuration: configuration, identity: identity)
+                        let response = try self.respond(request, id: id, state: state, configuration: configuration, identity: identity)
                         let encoded = response.encoded(for: request)
                         let wire = try state.cipher?.encrypt(encoded) ?? encoded
                         connection.send(content: wire, completion: .contentProcessed { [weak self] error in
@@ -507,7 +507,7 @@ private func finishReceive(_ connection: NWConnection, id: UUID, state: SessionS
             self.onMediaControlActive?(active)
         }
     }
-private func respond(_ request: RTSPRequest, state: SessionState, configuration: ReceiverConfiguration,
+private func respond(_ request: RTSPRequest, id: UUID, state: SessionState, configuration: ReceiverConfiguration,
                          identity: AccessoryIdentity) throws -> RTSPResponse {
         switch (request.method, request.target.components(separatedBy: "?")[0]) {
         case ("OPTIONS", _): return RTSPResponse()

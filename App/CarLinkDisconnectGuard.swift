@@ -17,7 +17,7 @@ final class CarLinkDisconnectGuard: NSObject, CBCentralManagerDelegate {
     private var targetSSID: String?
     private var pathMonitor: NWPathMonitor?
     private let pathQueue = DispatchQueue(label: "xylink.guard.wifiPath")
-    private var latestWifiPath: NWPath?
+    private var latestWifiPath: Network.NWPath?
     private var timer: Timer?
     private var bluetoothManager: CBCentralManager?
     private var fetchSSIDInFlight = false
@@ -92,7 +92,7 @@ final class CarLinkDisconnectGuard: NSObject, CBCentralManagerDelegate {
     }
 
     func setControlConnected(_ connected: Bool) {
-        let work = { [weak self] in self?.controlConnected = connected }
+        let work: () -> Void = { [weak self] in self?.controlConnected = connected }
         if Thread.isMainThread { work() } else { DispatchQueue.main.async(execute: work) }
     }
 

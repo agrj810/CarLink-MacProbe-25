@@ -195,27 +195,65 @@ final class CarLinkAudioMixer {
         guard running else { return }
         let now = ProcessInfo.processInfo.systemUptime
 
-        // 计算本次 20 ms 内音乐（双声道）与导航（单声道）的混音与导航人声能量。
-        var sumSquares = 0.0
-        var peak: Float = 0
-        var navConsumed = 0
-        var musicConsumed = 0
-
-        let availableMusic = musicPCM.count - musicPos
-        let availableNav = navPCM.count - navPos
-
         // 无新输入超过 350 ms 后停止向 AAC 编码器写静音，让编码器自然休眠、避免后台空转发热。
         if now - lastEnqueueAt >= 0.35 {
             if isDucking {
                 isDucking = false
-                currentMusicGain = 1.0
-                onLog?(String(format: "导航混音：提示音结束，媒体音量恢复 100%%（本次压低 %.1f 秒）", now - duckStartedAt))
+                onLog?("导航混音：提示音/音乐输入结束，媒体音量恢复 100%")
             }
+            currentMusicGain = 1.0
+            lastNavVoiceAt = 0
+            musicPos = musicPCM.count
+            navPos = navPCM.count
             compactBuffersIfNeeded()
             return
         }
 
-        // 有音乐流但无导航输入时，不触发压低，且只有音乐本身在流里才计为有效输出。
+        let availableMusic = musicPCM.count - musicPos
+        let availableNav = navPCM.count - navPos
+
+        // 1) 先读取本次 20 ms 导航采样并计算人声能量。
+        var navMono = [Float](repeating: 0, count: tickFrames)
+        var navConsumed = 0
+        var sumSquares = 0.0
+        var peak: Float = 0
+        for frame in 0..<tickFrames {
+            if frame < availableNav {
+                var v = navPCM[navPos + frame]
+                if !v.isFinite { v = 0 }
+                navMono[frame] = v
+                let absV = abs(v)
+                if absV > peak { peak = absV }
+                sumSquares += Double(v) * Double(v)
+                navConsumed = frame + 1
+            }
+        }
+        let rms = navConsumed > 0 ? sqrt(sumSquares / Double(navConsumed)) : 0
+        // 有效人声：RMS > 0.0035 或瞬时峰值 > 0.03（过滤 Opus 静音填充包，不误触发压低）。
+        let navVoice = (rms > 0.0035 && navConsumed >= 480) || peak > 0.03
+        if navVoice { lastNavVoiceAt = now }
+
+        // 句间 200 ms 内保持压低窗口；结束后 targetGain 立即切回 1.0，增益 3 拍（60 ms）线性恢复。
+        let inWindow = navVoice || (lastNavVoiceAt > 0 && now - lastNavVoiceAt < 0.20)
+        let targetGain: Float = inWindow ? duckedMusicGain : 1.0
+        if currentMusicGain < targetGain {
+            currentMusicGain = min(targetGain, currentMusicGain + gainStepPerTick)
+        } else if currentMusicGain > targetGain {
+            currentMusicGain = max(targetGain, currentMusicGain - gainStepPerTick)
+        }
+
+        if inWindow {
+            if !isDucking {
+                isDucking = true
+                duckStartedAt = now
+                onLog?("导航混音：检测到提示音人声，媒体音量平滑压至 60%")
+            }
+        } else if isDucking && currentMusicGain >= 1.0 - 0.0001 {
+            isDucking = false
+            onLog?(String(format: "导航混音：提示音静默超过 200 ms，媒体音量恢复 100%%（本次压低 %.1f 秒）", now - duckStartedAt))
+        }
+
+        // 2) 用平滑后的增益混合音乐（双声道）与导航（单声道复制到双声道）。
         for frame in 0..<tickFrames {
             var mLeft: Float = 0
             var mRight: Float = 0
@@ -223,63 +261,23 @@ final class CarLinkAudioMixer {
                 let idx = musicPos + frame * 2
                 mLeft = Float(musicPCM[idx]) / 32768.0
                 mRight = Float(musicPCM[idx + 1]) / 32768.0
-                musicConsumed = frame + 1
             }
-            var n: Float = 0
-            if frame < availableNav {
-                n = navPCM[navPos + frame]
-                if !n.isFinite { n = 0 }
-                let absN = abs(n)
-                if absN > peak { peak = absN }
-                sumSquares += Double(n) * Double(n)
-                navConsumed = frame + 1
-            }
+            let n = navMono[frame]
             let mixedL = max(-1.0, min(1.0, mLeft * currentMusicGain + n * 0.95))
             let mixedR = max(-1.0, min(1.0, mRight * currentMusicGain + n * 0.95))
             outputSamples[frame * 2] = Int16((mixedL * 32767.0).rounded())
             outputSamples[frame * 2 + 1] = Int16((mixedR * 32767.0).rounded())
         }
-
-        musicPos += musicConsumed * 2
+        musicPos += min(tickFrames, max(0, availableMusic / 2)) * 2
         navPos += navConsumed
         compactBuffersIfNeeded()
 
-        let rms = navConsumed > 0 ? sqrt(sumSquares / Double(navConsumed)) : 0
-        let navVoice = (rms > 0.0035 && navConsumed >= 480) || peak > 0.03
-        if navVoice { lastNavVoiceAt = now }
-
-        // 句间 200 ms 保持压低；超过 200 ms 无有效人声立即进入恢复淡变（3 拍 = 60 ms）。
-        let inWindow = navVoice || (lastNavVoiceAt > 0 && now - lastNavVoiceAt < 0.20)
-        if inWindow {
-            if !isDucking {
-                isDucking = true
-                duckStartedAt = now
-                onLog?("导航混音：检测到提示音人声，媒体音量平滑压至 60%")
-            }
-        } else if isDucking {
-            // 恢复完成后再切回非压低状态并打日志，保证恢复听感无阶跃。
-            if currentMusicGain >= 1.0 - gainStepPerTick {
-                currentMusicGain = 1.0
-                isDucking = false
-                onLog?(String(format: "导航混音：提示音静默超过 200 ms，媒体音量恢复 100%%（本次压低 %.1f 秒）", now - duckStartedAt))
-            }
-        }
-
-        let targetGain: Float = isDucking ? duckedMusicGain : 1.0
-        if currentMusicGain < targetGain {
-            currentMusicGain = min(targetGain, currentMusicGain + gainStepPerTick)
-        } else if currentMusicGain > targetGain {
-            currentMusicGain = max(targetGain, currentMusicGain - gainStepPerTick)
-        }
-
-        // 由于恢复淡变需要再写 2 拍数据，若正处于恢复尾段则重算含旧增益的过渡块已经在上面完成；
-        // 最后 2 拍若已全部耗尽且无音乐无导航，下一拍会因 350 ms 空闲窗口自然停止。
+        // 3) 固定 source=0、first=false 连续喂给 CarLinkMusic，避免编码器重建。
         let data = outputSamples.withUnsafeBytes { Data($0) }
         music.write(data, source: 0, first: false)
 
-        if !hasLoggedNavOnly, musicConsumed == 0, navConsumed > 0 {
+        if !hasLoggedNavOnly, availableMusic == 0, navConsumed > 0 {
             hasLoggedNavOnly = true
             onLog?("导航混音：当前无音乐输入，提示音已单独混入音乐 AAC 通道输出到车机")
         }
-    }
-}
+    }}
