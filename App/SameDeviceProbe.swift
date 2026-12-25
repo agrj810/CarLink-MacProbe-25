@@ -37,9 +37,18 @@ final class SameDeviceProbe {
     private var wirelessPublicKey: String?
     private var wireless: AccessoryMessages.WiFi?
     private var wifiConfigurationsSent = 0
+    private let wifiSentLock = NSLock()
+    private var wifiSentSnapshot = 0
+    private var startupTimeoutsScheduled = false
     var onLog: ((String) -> Void)?
     var onFinished: ((String) -> Void)?
     var onStage: ((String) -> Void)?
+
+    /// Thread-safe read for CarLinkWiFi polling on its background queue.
+    var wifiConfigurationsSentCount: Int {
+        wifiSentLock.lock(); defer { wifiSentLock.unlock() }
+        return wifiSentSnapshot
+    }
 
     /// True when an early `startWireless` probe is open and only waiting for `startWirelessSession`.
     var waitingForWirelessSession: Bool { active && wireless != nil && configuration == nil }
@@ -59,7 +68,7 @@ final class SameDeviceProbe {
             self.wireless = try? AccessoryMessages.WiFi(
                 ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
         }
-        openTransport(deviceID: configuration.deviceID)
+        openTransport(deviceID: configuration.deviceID, scheduleTimeouts: true)
     }
 
     /// Original CarMode `SameDeviceProbe.startWireless(name:deviceID:wifi:identity:)`.
@@ -68,7 +77,7 @@ final class SameDeviceProbe {
     /// 0x4300 while the phone is still joining the car's Wi-Fi network.
     func startWireless(name: String, deviceID: String, wifi: AccessoryMessages.WiFi,
                        identity: AccessoryIdentity, expectsLocalControl: Bool = true,
-                       retryStalledControl: Bool = true) {
+                       retryStalledControl: Bool = true, deferStartupTimeouts: Bool = false) {
         stop(); active = true; self.identity = identity
         self.configuration = nil
         self.accessoryName = name
@@ -78,10 +87,11 @@ final class SameDeviceProbe {
         self.expectsLocalControl = expectsLocalControl
         self.retryStalledControl = retryStalledControl
         self.retryScheduled = false
-        openTransport(deviceID: deviceID)
+        // 原版 startWireless 纯组网阶段不挂 20s/45s 启动超时，等 startWirelessSession 绑定后再挂。
+        openTransport(deviceID: deviceID, scheduleTimeouts: !deferStartupTimeouts)
     }
 
-    private func openTransport(deviceID: String) {
+    private func openTransport(deviceID: String, scheduleTimeouts: Bool = true) {
         let run = generation
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
@@ -97,6 +107,14 @@ final class SameDeviceProbe {
                     try self.transport.send(syn.encoded())
                 } catch { self.finish(CWL("本机传输写入失败：{1}", [String(describing: error.localizedDescription)])) }
             }
+            if scheduleTimeouts { scheduleStartupTimeouts() }
+        } catch { finish(CWL("本机传输失败：{1}", [String(describing: error.localizedDescription)])) }
+    }
+
+    private func scheduleStartupTimeouts() {
+        guard active, !startupTimeoutsScheduled else { return }
+        startupTimeoutsScheduled = true
+        let run = generation
             DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in
                 guard let self, self.active, self.generation == run, !self.requested, !self.controlVerified else { return }
                 // Older iPhones may finish identification before announcing CarPlay availability.
@@ -118,7 +136,6 @@ final class SameDeviceProbe {
                     self.finish(CWL("CarPlay 控制连接已通过验证，但 45 秒内未收到首帧。"))
                 }
             }
-        } catch { finish(CWL("本机传输失败：{1}", [String(describing: error.localizedDescription)])) }
     }
 
     /// Original CarMode `SameDeviceProbe.startWirelessSession(configuration:publicKey:)`.
@@ -138,6 +155,7 @@ final class SameDeviceProbe {
         }
         self.configuration = configuration
         self.wirelessPublicKey = publicKey
+        scheduleStartupTimeouts()
         onLog?(CWL("本机配件会话已绑定控制监听：{1}:{2}", [String(describing: configuration.address), String(describing: configuration.port)]))
         if receivedAvailability {
             do { try issueSessionRequest(configuration) }
@@ -149,6 +167,8 @@ final class SameDeviceProbe {
         active = false; generation = UUID(); transport.stop(); transport.onData = nil; parser = IAP2Parser()
         identity = nil; configuration = nil; accessoryName = nil; accessoryDeviceID = nil
         receivedAvailability = false; wirelessPublicKey = nil; wireless = nil; wifiConfigurationsSent = 0
+        wifiSentLock.lock(); wifiSentSnapshot = 0; wifiSentLock.unlock()
+        startupTimeoutsScheduled = false
         messageBytes = Data(); sequence = 0x10; acknowledgement = 0
         session = 1; lastPayloadSequence = nil; linked = false; authenticated = false; identified = false; requested = false; controlConnected = false; controlVerified = false; receivedVideo = false; retryStalledControl = false; retryScheduled = false
     }
@@ -214,19 +234,6 @@ final class SameDeviceProbe {
         stage(expectsLocalControl
             ? CWL("已请求在 {1}:{2} 启动 CarPlay，会话正在等待 TCP 连接", [String(describing: configuration.address), String(describing: configuration.port)])
             : CWL("已向 {1}（{2}:{3}）请求 CarPlay。请保持此 App 运行并查看 iPad 画面。", [String(describing: configuration.name), String(describing: configuration.address), String(describing: configuration.port)]))
-    }
-    /// 在等待 iOS 自动组网期间重发 0x5703，避免首次请求过早丢失后整段 20 秒超时。
-    func resendWiFiConfigurationIfNeeded(_ reason: String) {
-        guard active, authenticated, identified, !controlConnected,
-              wifiConfigurationsSent < 6, let wifi = wireless else { return }
-        do {
-            wifiConfigurationsSent += 1
-            try send(AccessoryMessages.wifiConfiguration(wifi: wifi))
-            onLog?(CWL("重新发送 Wi-Fi 配置（0x5703），第 {1} 次（{2}）",
-                       [String(describing: wifiConfigurationsSent), reason]))
-        } catch {
-            finish(CWL("重新发送 Wi-Fi 配置失败：{1}", [String(describing: error.localizedDescription)]))
-        }
     }
     private func stage(_ message: String) { onLog?(message); onStage?(message) }
     private func finish(_ message: String) { onLog?(message); stop(); onFinished?(message) }
@@ -296,8 +303,10 @@ final class SameDeviceProbe {
             onLog?(CWL("iOS 已确认 Wi-Fi 配置通道（0x4E0D）"))
         case 0x4e0e, 0x5702:
             onLog?(CWL("iOS 正在请求配件 Wi-Fi 配置（0x{1}）", [String(format: "%04X", message.id)]))
-            if authenticated, identified, wifiConfigurationsSent < 6, !controlConnected, let wifi = wireless {
+            // 原版 SameDeviceProbe 上限为 3 次（计数 0/1/2 时允许发送）。
+            if authenticated, identified, wifiConfigurationsSent < 3, !controlConnected, let wifi = wireless {
                 wifiConfigurationsSent += 1
+                wifiSentLock.lock(); wifiSentSnapshot = wifiConfigurationsSent; wifiSentLock.unlock()
                 try send(AccessoryMessages.wifiConfiguration(wifi: wifi))
                 onLog?(CWL("已发送 Wi-Fi 配置（0x5703），第 {1} 次", [String(describing: wifiConfigurationsSent)]))
             }

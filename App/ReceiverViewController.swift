@@ -158,9 +158,7 @@ private var outputMode: HeadUnitOutput { .carLinkDirect }
     private static let carLinkPairedKey = "carLinkPaired"
     private var carLinkPaired = false
     private var carLinkFailurePending = false
-    private var carLinkWiFiRetryTasks: [DispatchWorkItem] = []
     private var pendingCarLinkPinID: UUID?
-    private var carLinkWiFiAutoRetryCount = 0
     private var carLinkPairingCode: String {
         let digits = (carLinkPairingCodeField.text ?? "").filter { "0123456789".contains($0) }
         return digits.count == 6 ? digits : ""
@@ -548,6 +546,9 @@ override func viewDidLoad() {
             guard let self else { return }
             if !self.running {
                 self.log("本机配件预会话结束：" + message)
+                if self.carLinkDiscoveryInProgress {
+                    self.finishCarLinkSetupWithError(CWL("iOS 无线 CarPlay 组网会话已结束，请在车机上重新打开配对页面。"))
+                }
                 return
             }
             self.stop()
@@ -1122,7 +1123,6 @@ private func saveSettings(_ config: ReceiverConfiguration) -> Bool {
                 carLinkPairingCodeField.becomeFirstResponder()
                 return
             }
-            carLinkWiFiAutoRetryCount = 0
             beginCarLinkBluetoothSetup()
             return
         }
@@ -1282,7 +1282,7 @@ private func stop(keepVehicleNavigation: Bool = false, preservingBackgroundAudio
                       preservingProjectionActivity: Bool = false) {
         if !preservingProjectionActivity { endProjectionActivity() }
         localStartupID = nil
-        cancelCarLinkWiFiRetries()
+        CarLinkWiFi.cancel()
         carLinkBluetooth?.stop()
         carLinkBluetooth = nil
         carLinkPeerAlert?.dismiss(animated: false)
@@ -2394,20 +2394,25 @@ private func carLinkDirectSections() -> [SettingsSection] {
             log("CarLink 提前建立本机配件会话（CarMode，Wi-Fi 回环）")
             sameDevice.startWireless(name: "CarMode", deviceID: ReceiverConfiguration.persistentDeviceID(),
                                      wifi: wifi, identity: identity, expectsLocalControl: true,
-                                     retryStalledControl: true)
+                                     retryStalledControl: true, deferStartupTimeouts: true)
         }
-        scheduleCarLinkWiFiRetries(generation: generation)
-        CarLinkWiFi.join(handoff: handoff, onStatus: { [weak self] text in
+        CarLinkWiFi.join(handoff: handoff, configurationSentCount: { [weak self] in
+            self?.sameDevice.wifiConfigurationsSentCount ?? 0
+        }, onStatus: { [weak self] text in
             DispatchQueue.main.async {
                 guard let self, self.carLinkDiscoveryGeneration == generation, self.carLinkDiscoveryInProgress else { return }
                 self.statusLabel.text = text
                 self.updateCarLinkStatus(text)
                 self.log(text)
             }
+        }, onLog: { [weak self] text in
+            DispatchQueue.main.async {
+                guard let self, self.carLinkDiscoveryGeneration == generation, self.carLinkDiscoveryInProgress else { return }
+                self.log(text)
+            }
         }, completion: { [weak self] result in
             DispatchQueue.main.async {
                 guard let self, self.carLinkDiscoveryGeneration == generation, self.carLinkDiscoveryInProgress else { return }
-                self.cancelCarLinkWiFiRetries()
                 switch result {
                 case .success:
                     self.markCarLinkStep(.joinHotspot, .success)
@@ -2425,42 +2430,15 @@ private func carLinkDirectSections() -> [SettingsSection] {
                     self.startButton.setTitle(CWL("启动 CarLink 连接"), for: .normal)
                     self.toggleReceiver()
                 case .failure(let error):
-                    if case .routeTimeout = error, self.carLinkWiFiAutoRetryCount < 1 {
-                        self.carLinkWiFiAutoRetryCount += 1
-                        self.log(CWL("iOS 未完成自动组网，自动重新搜索车机并重试一次"))
-                        self.carLinkDiscoveryInProgress = false
-                        self.waitingForNetwork = false
-                        self.pendingCarLinkHandoff = nil
-                        self.carLinkBluetooth = nil
-                        self.sameDevice.stop()
-                        self.beginCarLinkBluetoothSetup()
-                        return
-                    }
+                    // 原版超时/失败不自动重搜蓝牙，干净停止并提示在车机上重开配对页面。
                     self.finishCarLinkSetupWithError(error.localizedDescription)
                 }
             }
         })
     }
 
-    private func scheduleCarLinkWiFiRetries(generation: UUID) {
-        cancelCarLinkWiFiRetries()
-        for delay in [5.0, 10.0, 18.0] {
-            let work = DispatchWorkItem { [weak self] in
-                guard let self, self.carLinkDiscoveryGeneration == generation, self.carLinkDiscoveryInProgress else { return }
-                self.sameDevice.resendWiFiConfigurationIfNeeded(CWL("等待系统自动组网 {1} 秒", [String(Int(delay))]))
-            }
-            carLinkWiFiRetryTasks.append(work)
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
-        }
-    }
-
-    private func cancelCarLinkWiFiRetries() {
-        carLinkWiFiRetryTasks.forEach { $0.cancel() }
-        carLinkWiFiRetryTasks.removeAll()
-    }
-
     private func finishCarLinkSetupWithError(_ message: String) {
-        cancelCarLinkWiFiRetries()
+        CarLinkWiFi.cancel()
         markCarLinkFailure(message)
         carLinkBluetooth?.stop()
         sameDevice.stop()
@@ -2482,7 +2460,7 @@ private func carLinkDirectSections() -> [SettingsSection] {
 
     private func cancelCarLinkSetup() {
         log(CWL("已取消 CarLink 蓝牙连接"))
-        cancelCarLinkWiFiRetries()
+        CarLinkWiFi.cancel()
         resetCarLinkProgress()
         carLinkBluetooth?.stop()
         carLinkBluetooth = nil
