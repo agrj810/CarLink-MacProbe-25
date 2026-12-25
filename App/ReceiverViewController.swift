@@ -1965,9 +1965,15 @@ private func aboutLinks() -> [SettingsRow] {
 
 fileprivate func rootSettingsPage() -> SettingsPageController {
         page(CWL("设置")) { [unowned self] in
-            let connection: [SettingsRow] = [
+            var connection: [SettingsRow] = [
                 .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() }
             ]
+            if needsNetworkDetails {
+                connection.append(.page(CWL("Wi-Fi 与网络"), icon: ("wifi", .systemBlue), detail: { [unowned self] in
+                    self.running || self.waitingForNetwork ? nil : CWL("添加")
+                }) { [unowned self] in self.wifiForm(adding: true) })
+            }
+            connection.append(.page(CWL("Wi-Fi 预设"), icon: ("list.bullet", .systemBlue), detail: { WiFiPresetStore.selected()?.ssid ?? CWL("未选择") }) { [unowned self] in self.presetsPage() })
             return [
                 SettingsSection(CWL("连接"), connection),
                 SettingsSection("CarPlay", [

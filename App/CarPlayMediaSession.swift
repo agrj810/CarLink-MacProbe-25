@@ -83,10 +83,10 @@ final class CarPlayMediaSession {
                     let requestsMicrophone = type.intValue == 100 && ["telephony", "speechrecognition", "default"].contains(audioType)
                         && ((stream["input"] as? Bool) == true || ((stream["dataPort"] as? NSNumber)?.intValue ?? 0) > 0)
                     let microphonePort = requestsMicrophone ? (stream["dataPort"] as? NSNumber).flatMap { UInt16(exactly: $0.intValue) }.flatMap { $0 > 0 ? $0 : nil } : nil
-                    // CarLink 音频路由：
-                    // 1) 音乐流（type 102 / media）与导航提示音（type 101）统一进入 CarLinkAudioMixer
-                    //    在手机端混音后走 CarLinkMusic（AAC 48 kHz 双声道），不再占用语音流 1；
-                    // 2) 通话/Siri（type 100 非媒体）走 CarLinkVoice 语音流 2（16 kHz 单声道 PCM）。
+                    // CarLink 有两条独立下行通道：
+                    // 1) 音乐流走 CarLinkMusic（AAC 48 kHz 双声道，保持 build17 已通过真机验收的音质）；
+                    // 2) 其余流（导航/提示音 type 101，通话/Siri type 100）走 CarLinkVoice（PCM S16LE 16 kHz 单声道）。
+                    // 不再把导航流塞进单流 AAC 编码器，避免音乐/导航切换反复重置编码器造成卡顿。
                     let isMusicStream = type.intValue == 102
                         || (type.intValue == 100 && audioType == "media" && !requestsMicrophone)
                     let isVoiceStream = !isMusicStream
@@ -107,14 +107,8 @@ final class CarPlayMediaSession {
                     hadAudio = true
                     replies.append(["type": type, "dataPort": output.dataPort, "controlPort": output.controlPort,
                                     "streamConnectionID": connectionID])
-                    let route: String
-                    if isMusicStream, onCarLinkMusic != nil {
-                        route = "CarLink 音乐混音 AAC"
-                    } else if isVoiceStream, onCarLinkVoice != nil {
-                        route = type.intValue == 101 ? "CarLink 导航混音" : "CarLink 通话/Siri 语音流 2"
-                    } else {
-                        route = "本机播放/语音"
-                    }
+                    let route = isMusicStream && onCarLinkMusic != nil ? "CarLink 音乐 AAC" :
+                        (isVoiceStream && onCarLinkVoice != nil ? "CarLink 语音 PCM" : "本机播放/语音")
                     onLog?(CWL("音频流 {1} 已就绪：{2} {3} Hz / {4} 声道（{5}）", [String(describing: type), String(describing: format.name), String(describing: format.sampleRate), String(describing: format.channels), route]))
                     continue
                 }

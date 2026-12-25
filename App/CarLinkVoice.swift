@@ -16,6 +16,9 @@ final class CarLinkVoice {
     private var activityGeneration = 0
     private var emittedFrames = 0
     private let frameBytes = 640 // 20 ms * 16 kHz * 2 bytes
+    /// 为 true 时（仅导航/提示音流 1 使用），静音填充包照常发送但不刷新语音流活跃计时，防止流 1 被续命导致音乐长时间被车机压低。
+    private let ignoreSilentForActivity: Bool
+    private var loggedSilentHoldRelease = false
 
     var onActiveChange: ((Bool) -> Void)?
     var onLog: ((String) -> Void)?
@@ -23,8 +26,9 @@ final class CarLinkVoice {
     /// 供重连后恢复已经处于活跃状态的语音流；仅从其他队列查询。
     var isActive: Bool { queue.sync { active } }
 
-    init(label: String = "CarLink 语音", emit: @escaping (Data, Int64) -> Void) {
+    init(label: String = "CarLink 语音", ignoreSilentForActivity: Bool = false, emit: @escaping (Data, Int64) -> Void) {
         self.label = label
+        self.ignoreSilentForActivity = ignoreSilentForActivity
         self.emit = emit
         self.outputFormat = AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1)!
     }
@@ -71,7 +75,34 @@ final class CarLinkVoice {
         if status == .error { return }
         guard let samples = converted.floatChannelData?[0], converted.frameLength > 0 else { return }
 
-        markActive()
+        if ignoreSilentForActivity {
+            var sumSquares = 0.0
+            var peak: Float = 0
+            let n = Int(converted.frameLength)
+            for i in 0..<n {
+                let v = samples[i].isFinite ? samples[i] : 0
+                sumSquares += Double(v) * Double(v)
+                let a = abs(v)
+                if a > peak { peak = a }
+            }
+            let rms = n > 0 ? sqrt(sumSquares / Double(n)) : 0
+            if rms > 0.0035 || peak > 0.03 {
+                loggedSilentHoldRelease = false
+                markActive()
+            } else if !active {
+                // 流 1 已释放且收到的只是静音填充包：不再向车机发送任何流 1 数据，避免把已关闭的语音流重新顶活。
+                pending.removeAll(keepingCapacity: true)
+                nextPtsMs = 0
+                return
+            } else {
+                if !loggedSilentHoldRelease {
+                    loggedSilentHoldRelease = true
+                    onLog?(CWL("{1} 后续仅为静音填充包：尾音照常发送但不再刷新活跃计时（约 1.2 秒后释放流）", [label]))
+                }
+            }
+        } else {
+            markActive()
+        }
         for index in 0..<Int(converted.frameLength) {
             let value = samples[index].isFinite ? max(-1, min(1, samples[index])) : 0
             let sample = Int16(max(-32768, min(32767, value * 32767)))
