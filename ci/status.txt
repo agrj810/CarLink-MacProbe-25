@@ -1,9 +1,9 @@
-run=9026
-result=success
-commit=af6d9c42bb59644a20ca7ca0bde858579a7196de
+run=9027
+result=running
+commit=0740bcc4487d5f20611ab4ae305e8cd92ccb208f
 branch=main
-date_utc=2026-12-25T00:36:07Z
-runner=Darwin sjc20-cw761-310996ad-7b5c-48e8-9462-5fd8b86a9530-86B12DEB65F9.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:33:09 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_X86_64 x86_64
+date_utc=2026-12-25T06:05:57Z
+runner=Darwin sjc20-cw759-8e8181aa-f25b-45ea-a8a6-9125fcbded9f-622921A7DE65.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:33:09 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_X86_64 x86_64
 xcode=Xcode 26.6 Build version 17F113 
 ipa_sha256=4e97d4c62f4d87610aea8c4827a42e76cca1bfb7f807bf89ade6e1b313c66c22  CarMode-CarLinkOnly-iOS16.ipa
 release=https://github.com/agrj810/CarLink-MacProbe-25/releases/tag/carlink-only-build-9026
