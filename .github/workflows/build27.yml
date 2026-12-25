@@ -1,0 +1,73 @@
+name: build27
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build27.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch build27 sources and ephemeral signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/xyxy2019/CarMode-Priv27-aff6e3a6/main"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL "$BASE/build27_src.tar.gz" -o /tmp/build27_src.tar.gz; then break; fi
+            sleep 3
+          done
+          tar -xzf /tmp/build27_src.tar.gz
+          mkdir -p Identity
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL "$BASE/k_836cb3148fa745eb0dfd59d1f82377e7.dat" -o Identity/private.x963; then break; fi
+            sleep 3
+          done
+          cat > /tmp/expected.sha <<'EOF'
+          6810b2e6b1b317a899efd44a7a6035c80aeca3d596a8b7d424201667718e04c8  Identity/private.x963
+          802a1b1be41c55ccfd78b3c75919d348508022c2b9f6d9817283242fd8eb7f0e  /tmp/build27_src.tar.gz
+          5150994073dc5f0839fd423c81e508fbbdd5ea5654f6be6923f3f26f5f7b88d7  App/CarLinkWiFi.swift
+          347b4e8a7bbb60d62e7587c11ce9611c0b47310739b167052204095aa7fee151  App/SameDeviceProbe.swift
+          77e7ecc3ac868c4fbf947805edbb7b298571cd7e0b6cb74d66484ffad458c4be  App/ReceiverViewController.swift
+          4a239ebdcfb40e256caffd542c6bf5cea33d298b146888362fb69f5d2b07b3e3  App/Info-CarMode.plist
+          EOF
+          shasum -a 256 -c /tmp/expected.sha
+
+      - name: Commit sources (never commit private key) and signal key fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Identity/private.x963" .git/info/exclude || echo "Identity/private.x963" >> .git/info/exclude
+          echo "fetched $(date -u +%FT%TZ)" > ci/priv-fetched.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/priv-fetched.txt App/CarLinkWiFi.swift App/SameDeviceProbe.swift App/ReceiverViewController.swift App/Info-CarMode.plist
+          git commit -m "build27: original SameDeviceProbe Wi-Fi join timing and route check [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          if git ls-files --error-unmatch Identity/private.x963 >/dev/null 2>&1; then
+            echo "ERROR: private key tracked"; exit 1
+          fi
+
+      - name: Build, sign and release build27
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: 9027
+          BRANCH_NAME: main
+          GITHUB_REF_NAME: main
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
