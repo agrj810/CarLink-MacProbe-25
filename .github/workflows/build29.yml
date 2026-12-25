@@ -1,0 +1,86 @@
+name: build29
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build29.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch build29 sources and ephemeral signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/xyxy2019/XYLink-B29-D21097B2/2fb1a3f3a975672ae7b20bf9ec3dcc0550af63ad"
+          mkdir -p Identity
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/build29_src.tar.gz" -o /tmp/build29_src.tar.gz; then break; fi
+            sleep 3
+          done
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/k_78d608f9894ed5c50080a53f28852b7d.dat" -o Identity/private.x963; then break; fi
+            sleep 3
+          done
+          chmod 600 Identity/private.x963
+          cat > /tmp/expected-b29.sha <<'EOF'
+          6810b2e6b1b317a899efd44a7a6035c80aeca3d596a8b7d424201667718e04c8  Identity/private.x963
+          d8c23e728ce77d8c6eb59a9fea55249efeb4a1a5874f96b68b7788a9a2a8b43a  /tmp/build29_src.tar.gz
+          EOF
+          shasum -a 256 -c /tmp/expected-b29.sha
+          tar -xzf /tmp/build29_src.tar.gz -C .
+          git rm -f App/CarLinkAudioMixer.swift
+          cat > /tmp/expected-b29-src.sha <<'EOF'
+          9b25d31089df746f2aea775b2f6c5c0c131965b26da6cd4450193a76a57ff1f8  App/NativeReceiver.swift
+          e97defd8273911cb462d5d260e8147f5602f5cfdfd28ea0d6de88c7c258b185e  App/CarLinkVoice.swift
+          41104e42ef4f3f597fc3951b54bdf0e2494cad58687f707bb4b6bc58f06e0a29  App/CarPlayMediaSession.swift
+          ef293dfd9c028cc0091a2a07aba52ac687cd6e7181872e2d8667ff9d3d4409ba  App/ReceiverViewController.swift
+          9a8ca3692f7fce6b4dd47765c68e8fb3dfba1a0b724ac29492b09a9d35e76db5  App/SettingsUI.swift
+          9d71971b4b303bec845467ce9a03dea7e00e3e82c76fd2d9565b3592b78da720  App/Localization/Localizable.xcstrings
+          bdcdaae505e7a84c752234fb13f86d0d69a961ae11dabeab1711016f29f91e05  App/Localization/zh-Hans.lproj/InfoPlist.strings
+          3fb0b9d3b8a37a252aa53140766e1e74a37c4c97b8af93af959eaf8f1ac0e8cd  App/Localization/en.lproj/InfoPlist.strings
+          d59113f1bc77848aafa4dc2694325772861af443b266c8c94f355075d93298d6  App/Info-XYLink.plist
+          EOF
+          shasum -a 256 -c /tmp/expected-b29-src.sha
+
+      - name: Commit b29 sources (never commit private key) and signal key fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Identity/private.x963" .git/info/exclude || echo "Identity/private.x963" >> .git/info/exclude
+          echo "fetched $(date -u +%FT%TZ)" > ci/priv-fetched-b29.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add App/NativeReceiver.swift App/CarLinkVoice.swift App/CarPlayMediaSession.swift App/ReceiverViewController.swift App/SettingsUI.swift App/Localization/Localizable.xcstrings App/Localization/zh-Hans.lproj/InfoPlist.strings App/Localization/en.lproj/InfoPlist.strings App/Info-XYLink.plist ci/priv-fetched-b29.txt
+          git commit -m "feat: 星愿Link build29 回退双通道音频并修流1静音续命、恢复Wi-Fi入口、清理权限与品牌文案 [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          if git ls-files --error-unmatch Identity/private.x963 >/dev/null 2>&1; then
+            echo "ERROR: private key tracked"; exit 1
+          fi
+          if git ls-files --error-unmatch App/CarLinkAudioMixer.swift >/dev/null 2>&1; then
+            echo "ERROR: CarLinkAudioMixer.swift still tracked"; exit 1
+          fi
+
+      - name: Build, sign and release build29
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: ${{ github.run_number }}
+          BRANCH_NAME: main
+          GITHUB_REF_NAME: main
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
