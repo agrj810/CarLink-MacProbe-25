@@ -1,8 +1,8 @@
 run=9128
-result=running
+result=build-failed
 commit=677b6ab3418e8a6c1f4234331251bbd0dfee0f5e
 branch=main
-date_utc=2026-12-25T08:51:23Z
+date_utc=2026-12-25T09:06:46Z
 runner=Darwin iad01-dz248-cdafa98b-b477-4c80-aac0-db4bcce96688-86D336A28D11.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:33:09 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_X86_64 x86_64
 xcode=Xcode 26.6 Build version 17F113 
 ipa_sha256=bf1217440fa7928d1e9ecff96d935a54dfcc2bb4916500a1579d8a88a094b5c9  CarMode-CarLinkOnly-iOS16.ipa

@@ -1,1 +1,7 @@
-** BUILD SUCCEEDED **
+** BUILD FAILED **
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/CarLinkDisconnectGuard.swift:142:87: error: cannot infer contextual base in reference to member 'wifi'
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/CarLinkDisconnectGuard.swift:20:33: error: 'NWPath' is ambiguous for type lookup in this context
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/CarLinkDisconnectGuard.swift:51:61: error: reference to member 'latestWifiPath' cannot be resolved without a contextual type
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/CarLinkDisconnectGuard.swift:96:84: error: cannot convert value of type '() -> ()?' to expected argument type 'DispatchWorkItem'
+/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/App/NativeReceiver.swift:566:50: error: cannot convert value of type '(any AnyObject).Type' to expected argument type 'UUID'
+The following build commands failed:
