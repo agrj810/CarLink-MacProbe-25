@@ -74,13 +74,9 @@ final class CarLinkOutput {
     private var parameterSets = VideoParameterSets(codec: .h264)
     private var sentFormat = false
     private var playing = false
-    private var streamStarted = false
-    /// 最近一个 IDR 及其后续帧（已转 4 字节长度前缀）。CarLink Playing 前先缓存，
-    /// Playing 时整段补推，避免依赖 forceKeyFrame（CabinPlay 实测会关闭事件通道）。
-    private var cachedIDR: [(data: Data, keyframe: Bool)] = []
-    private var cachedIDRBytes = 0
-    private let maxCachedIDRFrames = 90
-    private let maxCachedIDRBytes = 6 * 1024 * 1024
+    /// 车机请求关键帧后只放行新的 IDR，不推中间 P 帧（避免车机参考帧链错乱导致黑屏）。
+    private var waitingForKeyframe = true
+    private var pushedFrames = 0
     private var failed = false
     private var openingPairingChannel = true
     private var peerAddress = ""
@@ -168,11 +164,10 @@ final class CarLinkOutput {
         pairingTokens.removeAll()
         if resetVideo {
             parameterSets = VideoParameterSets(codec: .h264)
-            cachedIDR.removeAll()
-            cachedIDRBytes = 0
         }
         playing = false
-        streamStarted = false
+        waitingForKeyframe = true
+        pushedFrames = 0
         sentFormat = false
         failed = false
         openingPairingChannel = true
@@ -183,8 +178,12 @@ final class CarLinkOutput {
     private func sendVideoFormatIfReady() {
         guard let session, !sentFormat, parameterSets.isComplete,
               let config = try? parameterSets.decoderConfigurationRecord() else { return }
-        sentFormat = config.withUnsafeBytes { bytes in
+        let ok = config.withUnsafeBytes { bytes in
             cm_link_format(session, bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count)
+        }
+        sentFormat = ok
+        if ok {
+            onLog?(CWL("CarLink 解码配置已下发（avcC {1} 字节）", [String(config.count)]))
         }
     }
 
@@ -221,7 +220,9 @@ final class CarLinkOutput {
         peerPort = launch.port
         fps = launch.fps
         playing = false
-        streamStarted = false
+        waitingForKeyframe = true
+        pushedFrames = 0
+        sentFormat = false
     }
 
     private static func isRecoverable(_ message: String) -> Bool {
@@ -271,6 +272,16 @@ final class CarLinkOutput {
 
     func append(_ unit: Data, codec: VideoCodec) {
         #if CARLINK_DIRECT
+        // 统一转到 CarLink 串行队列处理，确保参数集、waitingForKeyframe 与车机
+        // keyframe/Playing 回调严格保序，不再跨线程重推或丢帧。
+        queue.async { [weak self] in
+            self?.appendOnQueue(unit, codec: codec)
+        }
+        #endif
+    }
+
+    #if CARLINK_DIRECT
+    private func appendOnQueue(_ unit: Data, codec: VideoCodec) {
         guard codec == .h264, unit.count <= 2 * 1024 * 1024,
               let nals = try? AnnexB.units(in: unit) else { return }
         var picture: [Data] = []
@@ -279,56 +290,31 @@ final class CarLinkOutput {
             if codec.parameterSet(nal) != nil {
                 if parameterSets.absorb(nal) {
                     sentFormat = false
-                    streamStarted = false
-                    cachedIDR.removeAll(keepingCapacity: true)
-                    cachedIDRBytes = 0
+                    waitingForKeyframe = true
                 }
             } else {
                 picture.append(nal)
                 keyframe = keyframe || codec.isRandomAccess(nal)
             }
         }
-        guard !picture.isEmpty, let bytes = try? AnnexB.lengthPrefixed(picture) else { return }
-        // 即使 CarLink 会话尚未建立/正在重连，也持续保留最新 IDR GOP，Playing 时立即可用。
-        if keyframe {
-            cachedIDR.removeAll(keepingCapacity: true)
-            cachedIDRBytes = 0
-            cachedIDR.append((bytes, true))
-            cachedIDRBytes += bytes.count
-        } else if !cachedIDR.isEmpty, cachedIDR.count < maxCachedIDRFrames,
-                  cachedIDRBytes + bytes.count <= maxCachedIDRBytes {
-            cachedIDR.append((bytes, false))
-            cachedIDRBytes += bytes.count
-        }
-        guard let session else { return }
         sendVideoFormatIfReady()
-        guard sentFormat, playing else { return }
-        if !streamStarted {
-            flushPreroll(session: session)
-            return
-        }
+        guard session != nil, sentFormat, !picture.isEmpty, !waitingForKeyframe || keyframe,
+              let bytes = try? AnnexB.lengthPrefixed(picture) else { return }
+        // pts 使用与 cm_link_music 同一单调开机时钟（毫秒，Rust 端换算成微秒），
+        // 逐帧实时直推，绝不重发历史缓存帧或使用倒退时间戳。
         let ptsMs = Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000)
+        guard let session else { return }
         bytes.withUnsafeBytes { data in
             cm_link_video(session, data.bindMemory(to: UInt8.self).baseAddress, data.count, ptsMs, keyframe)
         }
-        #endif
-    }
-
-    #if CARLINK_DIRECT
-    /// Playing 前缓存的最新 IDR GOP 一次性补推给车机；不请求 forceKeyFrame。
-    private func flushPreroll(session: OpaquePointer) {
-        guard playing, !streamStarted, sentFormat, !cachedIDR.isEmpty else { return }
-        let count = cachedIDR.count
-        let now = Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000)
-        let start = now - Int64(max(0, count - 1)) * 33
-        for (index, item) in cachedIDR.enumerated() {
-            let pts = start + Int64(index) * 33
-            item.data.withUnsafeBytes { raw in
-                cm_link_video(session, raw.bindMemory(to: UInt8.self).baseAddress, raw.count, pts, item.keyframe)
-            }
+        waitingForKeyframe = false
+        pushedFrames += 1
+        if pushedFrames == 1 {
+            onLog?(CWL("CarLink 已向车机推送首帧（{1} 字节，关键帧={2}）",
+                       [String(bytes.count), keyframe ? "true" : "false"]))
+        } else if pushedFrames % 300 == 0 {
+            onLog?(CWL("CarLink 已向车机持续推送视频帧（累计 {1} 帧）", [String(pushedFrames)]))
         }
-        streamStarted = true
-        onLog?(CWL("CarLink 首帧预滚已推送（{1} 帧）", [String(count)]))
     }
     #endif
 
@@ -402,10 +388,10 @@ final class CarLinkOutput {
     private func handle(_ event: [String: Any]) {
         switch event["type"] as? String {
         case "keyframe":
-            guard let session else { return }
-            streamStarted = false
+            guard session != nil else { return }
+            waitingForKeyframe = true
             sendVideoFormatIfReady()
-            flushPreroll(session: session)
+            onKeyframe?()
         case "touch":
             guard let points = event["points"] as? [[Double]] else { return }
             onTouches?(points.compactMap { point in
@@ -501,9 +487,10 @@ final class CarLinkOutput {
             case "Playing":
                 openingPairingChannel = false
                 playing = true
-                streamStarted = false
+                waitingForKeyframe = true
+                pushedFrames = 0
                 sendVideoFormatIfReady()
-                if let session { flushPreroll(session: session) }
+                onKeyframe?()
                 didReachPlaying = true
                 recoverableFailure = false
                 if reconnectAttempt > 0 {
@@ -522,7 +509,7 @@ final class CarLinkOutput {
                 queue.asyncAfter(deadline: .now() + 8, execute: work)
             case "Ended":
                 playing = false
-                streamStarted = false
+                waitingForKeyframe = true
                 if recoverableFailure, let launch {
                     cleanupSession(resetVideo: false)
                     scheduleReconnect(launch)

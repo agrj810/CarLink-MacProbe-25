@@ -140,10 +140,10 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                         }
                         self.carLinkOutput.onTouches = { [weak self] in self?.touches(source: "carlink-direct", $0) }
                         self.carLinkOutput.onControl = { [weak self] in self?.press($0) }
-                        // CarLink-only：不再用 forceKeyFrame 追关键帧（CabinPlay 实测该命令会导致车机关闭
-                        // 加密事件通道），CarLink 首帧由帧桥 IDR 预滚与自然关键帧保证。
+                        // 车机 CarLink 请求关键帧时，走本机 AirPlay 控制通道向 iOS 请求新 IDR。
+                        // 吉利星愿 build23 日志已验证此通道请求 ~110ms 返回关键帧且不影响 CarLink 会话。
                         self.carLinkOutput.onKeyframe = { [weak self] in
-                            self?.log(CWL("CarLink 首帧等待自然关键帧"))
+                            self?.requestKeyFrame(reason: CWL("CarLink 直连"))
                         }
                         let port = configuration.carLinkHandoff?.authPort ?? 57209
                         let peerID = configuration.carLinkHandoff?.name ?? peerIP
