@@ -1,0 +1,80 @@
+name: build28
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build28.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch build28 clean sources and ephemeral signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/xyxy2019/XYLink-B28-c190c195/536aa459c5eca50cc90fce73f84cd358cd6159d9"
+          mkdir -p Identity
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 180 "$BASE/build28.tar.gz" -o /tmp/build28.tar.gz; then break; fi
+            sleep 3
+          done
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/k_c23873a7f41922c415f5469c26dac2b2.dat" -o Identity/private.x963; then break; fi
+            sleep 3
+          done
+          chmod 600 Identity/private.x963
+          cat > /tmp/expected-download.sha <<'EOF'
+          6810b2e6b1b317a899efd44a7a6035c80aeca3d596a8b7d424201667718e04c8  Identity/private.x963
+          eecd0f609d7f83842d01e5dc941c05b743e0db419e8aafeef68277bcab535386  /tmp/build28.tar.gz
+          EOF
+          shasum -a 256 -c /tmp/expected-download.sha
+          # 全量替换 App 与 Sources，确保旧的 App/Info-CarMode.plist 等已删除文件不会残留进构建
+          rm -rf App Sources
+          tar -xzf /tmp/build28.tar.gz -C .
+          cat > /tmp/expected-extracted.sha <<'EOF'
+          2767454079285650ae2f7767c3f9ec06cab1149e98b565aaaf7d85d3a4da0e0b  App/Info-XYLink.plist
+          949254f43ef78342e097e09c520ded2a3354e88ed0b8a8f16cb502596b19b32b  project.yml
+          EOF
+          shasum -a 256 -c /tmp/expected-extracted.sha
+          test ! -e App/Info-CarMode.plist
+          test -f App/CarLinkAudioMixer.swift
+          test -f App/CarLinkDisconnectGuard.swift
+
+      - name: Commit clean sources (never commit private key) and signal key fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Identity/private.x963" .git/info/exclude || echo "Identity/private.x963" >> .git/info/exclude
+          echo "fetched $(date -u +%FT%TZ)" > ci/priv-fetched-b28.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/priv-fetched-b28.txt App Sources project.yml ci/build.sh ci/package.sh ci/entitlements.plist Tools/build_carlink_direct.sh NOTICE.md THIRD_PARTY_NOTICES.txt THIRD_PARTY_NOTICES-CarMode.txt
+          git commit -m "feat: 星愿Link 1.0.0 build28（音频混音60%方案A/xylink改名/断连守护/精简致谢） [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          if git ls-files --error-unmatch Identity/private.x963 >/dev/null 2>&1; then
+            echo "ERROR: private key tracked"; exit 1
+          fi
+
+      - name: Build, sign and release build28
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: 9128
+          BRANCH_NAME: main
+          GITHUB_REF_NAME: main
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
