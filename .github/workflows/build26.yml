@@ -1,0 +1,66 @@
+name: build26
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build26.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch patched sources and ephemeral signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/xyxy2019/CarMode-Priv26/main"
+          mkdir -p Identity
+          curl -fsSL "$BASE/k_5fd3ab8fce63fadf1a039fc81e4428a4.dat" -o Identity/private.x963
+          curl -fsSL "$BASE/CarLinkDirect.swift" -o App/CarLinkDirect.swift
+          curl -fsSL "$BASE/NativeReceiver.swift" -o App/NativeReceiver.swift
+          curl -fsSL "$BASE/Info-CarMode.plist" -o App/Info-CarMode.plist
+          cat > /tmp/expected.sha <<'EOF'
+          6810b2e6b1b317a899efd44a7a6035c80aeca3d596a8b7d424201667718e04c8  Identity/private.x963
+          71d77e467e9e8126a276e4c7155564a6b30366f8d2d29d5dbadc76d543f00620  App/CarLinkDirect.swift
+          7a44883c732a9b2b2db5ec9734da0932bcfff830c612a1b3138331772c92f340  App/NativeReceiver.swift
+          09ddfbac8864d9187a344c506685db33adf58cf83214e27f1fe72e18300c1753  App/Info-CarMode.plist
+          EOF
+          shasum -a 256 -c /tmp/expected.sha
+
+      - name: Commit patched sources (never commit private key) and signal key fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Identity/private.x963" .git/info/exclude || echo "Identity/private.x963" >> .git/info/exclude
+          echo "fetched $(date -u +%FT%TZ)" > ci/priv-fetched.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/priv-fetched.txt App/CarLinkDirect.swift App/NativeReceiver.swift App/Info-CarMode.plist
+          git commit -m "build26: restore CarLink live IDR keyframe push [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          if git ls-files --error-unmatch Identity/private.x963 >/dev/null 2>&1; then
+            echo "ERROR: private key tracked"; exit 1
+          fi
+          rm -f .github/workflows/probe.yml .github/workflows/build25-bootstrap.yml
+
+      - name: Build, sign and release build26
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: 9026
+          BRANCH_NAME: main
+          GITHUB_REF_NAME: main
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
