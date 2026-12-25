@@ -1,25 +1,25 @@
 == ipa ==
--rw-r--r--  1 runner  staff  4999031 Dec 24 09:52 CarMode-CarLinkOnly-iOS16.ipa
+-rw-r--r--  1 runner  staff  5000661 Dec 25 00:35 CarMode-CarLinkOnly-iOS16.ipa
 Archive:  CarMode-CarLinkOnly-iOS16.ipa
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-24-2026 09:52   Payload/
-        0  12-24-2026 09:52   Payload/CarMode.app/
-        0  12-24-2026 09:52   Payload/CarMode.app/zh-Hans.lproj/
-        0  12-24-2026 09:52   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/
-        1  12-24-2026 09:52   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
-      338  12-24-2026 09:52   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
-    62183  12-24-2026 09:50   Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
-      726  12-24-2026 09:50   Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
-        0  12-24-2026 09:52   Payload/CarMode.app/en.lproj/
-        0  12-24-2026 09:52   Payload/CarMode.app/en.lproj/nlu.appintents/
-     2242  12-24-2026 09:52   Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
-        1  12-24-2026 09:52   Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
-   174399  12-24-2026 09:50   Payload/CarMode.app/en.lproj/Localizable.strings
-      891  12-24-2026 09:50   Payload/CarMode.app/en.lproj/InfoPlist.strings
-        0  12-24-2026 09:50   Payload/CarMode.app/Identity/
-      607  12-24-2026 09:50   Payload/CarMode.app/Identity/certificate.p7b
-      558  12-24-2026 09:50   Payload/CarMode.app/Identity/leaf.cer
+        0  12-25-2026 00:35   Payload/
+        0  12-25-2026 00:35   Payload/CarMode.app/
+        0  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/
+        0  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/
+        1  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
+      337  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
+    62183  12-25-2026 00:33   Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
+      726  12-25-2026 00:33   Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
+        0  12-25-2026 00:35   Payload/CarMode.app/en.lproj/
+        0  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/
+     2242  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
+   174399  12-25-2026 00:33   Payload/CarMode.app/en.lproj/Localizable.strings
+      891  12-25-2026 00:33   Payload/CarMode.app/en.lproj/InfoPlist.strings
+        0  12-25-2026 00:33   Payload/CarMode.app/Identity/
+      607  12-25-2026 00:33   Payload/CarMode.app/Identity/certificate.p7b
+      558  12-25-2026 00:33   Payload/CarMode.app/Identity/leaf.cer
 == built Info.plist ==
 {
   "BuildMachineOSBuild" => "25G342"
@@ -46,11 +46,11 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
   "CFBundleInfoDictionaryVersion" => "6.0"
   "CFBundleName" => "CarMode"
   "CFBundlePackageType" => "APPL"
-  "CFBundleShortVersionString" => "1.1.1"
+  "CFBundleShortVersionString" => "1.1.2"
   "CFBundleSupportedPlatforms" => [
     0 => "iPhoneOS"
   ]
-  "CFBundleVersion" => "25"
+  "CFBundleVersion" => "26"
   "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
   "DTPlatformBuild" => "23F81a"
   "DTPlatformName" => "iphoneos"
@@ -67,11 +67,11 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
     1 => "_tds-carkit._tcp"
     2 => "_carplay-ctrl._tcp"
   ]
-  "NSCameraUsageDescription" => "扫描摩托车仪表二维码，在本机导入 Wi-Fi 配置。"
+  "NSCameraUsageDescription" => "在自定义车标时拍摄车辆照片。"
   "NSLocalNetworkUsageDescription" => "用于连接本机 CarPlay、加入 CarLink 车机网络并传输投屏画面、声音和触控。"
   "NSLocationWhenInUseUsageDescription" => "用于在 CarLink 蓝牙组网时确认当前 Wi-Fi 名称和路由，帮助手机加入车机网络。"
   "NSMicrophoneUsageDescription" => "CarPlay 请求 Siri 或通话语音输入时，用于回传你的声音。"
-  "NSPhotoLibraryAddUsageDescription" => "将你选择保存的公众号二维码或检测更新小程序码添加到相册，方便在微信中识别。"
+  "NSPhotoLibraryAddUsageDescription" => "将自定义车标照片保存到相册。"
   "UIApplicationSceneManifest" => {
     "UIApplicationSupportsMultipleScenes" => false
     "UISceneConfigurations" => {
@@ -137,18 +137,18 @@ Non-fat file: dist/Payload/CarMode.app/CarMode is architecture: arm64
 </plist>
 == carlink (carmode_link ABI behind oxp-clink static lib) ==
 12
-000000010010fc90 T _cm_link_cancel
-000000010010fcbc T _cm_link_format
-000000010010fdb0 T _cm_link_free
-000000010010fe08 T _cm_link_microphone
-000000010010fe94 T _cm_link_music
-000000010010ff00 T _cm_link_open
-0000000100110850 T _cm_link_reply
-0000000100110970 T _cm_link_request_receiver_home
-0000000100110974 T _cm_link_video
-0000000100110a28 T _cm_link_voice_config
-0000000100110afc T _cm_link_voice_packet
-0000000100110b9c T _cm_link_voice_stop
+0000000100110f5c T _cm_link_cancel
+0000000100110f88 T _cm_link_format
+000000010011107c T _cm_link_free
+00000001001110d4 T _cm_link_microphone
+0000000100111160 T _cm_link_music
+00000001001111cc T _cm_link_open
+0000000100111b1c T _cm_link_reply
+0000000100111c3c T _cm_link_request_receiver_home
+0000000100111c40 T _cm_link_video
+0000000100111cf4 T _cm_link_voice_config
+0000000100111dc8 T _cm_link_voice_packet
+0000000100111e68 T _cm_link_voice_stop
 == app files ==
 dist/Payload/CarMode.app
 dist/Payload/CarMode.app/zh-Hans.lproj

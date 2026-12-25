@@ -1,28 +1,28 @@
 {
     "bin": {
-        "id": "1rk76sv6nizap3cm",
+        "id": "0tokiqcwbf9bi0ot",
         "readonly": false,
         "bytes": 0,
         "bytes_readable": "0 B",
         "files": 0,
-        "updated_at": "2026-12-24T09:52:49.657482Z",
+        "updated_at": "2026-12-25T00:36:04.445009Z",
         "updated_at_relative": "now",
-        "created_at": "2026-12-24T09:52:45.61537Z",
+        "created_at": "2026-12-25T00:36:01.884106Z",
         "created_at_relative": "now",
-        "expired_at": "2026-12-30T09:52:49.657482Z",
+        "expired_at": "2026-12-31T00:36:04.445009Z",
         "expired_at_relative": "5 days from now"
     },
     "file": {
         "filename": "CarMode-CarLinkOnly-iOS16.ipa",
         "content-type": "application/zip",
-        "bytes": 4999031,
+        "bytes": 5000661,
         "bytes_readable": "5.0 MB",
-        "md5": "xJWjGSJl89Xuf1HS8nsbtw==",
-        "sha1": "b3b3ce149abc2d957c2212b5e3c58ed631eed3c5",
-        "sha256": "345a713f76c812012bdd5c718333411ff07c32f8532b6daa87abbf2681f5e83b",
-        "updated_at": "2026-12-24T09:52:49.355596Z",
+        "md5": "Q4KxJOX7ptsKzuKn69htUg==",
+        "sha1": "3a995e58f220f4d2fbc7e655f8e010c9e3ff0c69",
+        "sha256": "4e97d4c62f4d87610aea8c4827a42e76cca1bfb7f807bf89ade6e1b313c66c22",
+        "updated_at": "2026-12-25T00:36:04.400316Z",
         "updated_at_relative": "now",
-        "created_at": "2026-12-24T09:52:49.355596Z",
+        "created_at": "2026-12-25T00:36:04.400316Z",
         "created_at_relative": "now"
     }
 }
