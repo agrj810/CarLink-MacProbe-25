@@ -1,0 +1,76 @@
+name: build28_r2
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build28_r2.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch build28 r2 patched sources and ephemeral signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/xyxy2019/XYLink-B28R2-83715646/ccee11b4d485df2f6037a0349d8ce9da632d2660"
+          mkdir -p Identity
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/build28_r2.tar.gz" -o /tmp/build28_r2.tar.gz; then break; fi
+            sleep 3
+          done
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL --connect-timeout 20 --max-time 120 "$BASE/k_416a979f176e8c3c9261f647795e5c76.dat" -o Identity/private.x963; then break; fi
+            sleep 3
+          done
+          chmod 600 Identity/private.x963
+          cat > /tmp/expected-r2.sha <<'EOF'
+          6810b2e6b1b317a899efd44a7a6035c80aeca3d596a8b7d424201667718e04c8  Identity/private.x963
+          bd0c445d4c3eeb9d2dc8bd6eb355a7a63f61aa2c3c9a867e6e7dfe7661a12aa7  /tmp/build28_r2.tar.gz
+          EOF
+          shasum -a 256 -c /tmp/expected-r2.sha
+          tar -xzf /tmp/build28_r2.tar.gz -C .
+          cat > /tmp/expected-r2-src.sha <<'EOF'
+          471c3a59028050c11f3acb3fdbe674a0d5da83c647950a4fc5f2445f482a8be1  App/CarLinkAudioMixer.swift
+          8d77808b5db7aed88a1d9509c008d2193e2956e707f95847ab3b13a37a71ef2b  App/CarLinkDisconnectGuard.swift
+          30d2a8aeb4791b64c1896c8f2920e9cc6e20c262a3c72fa5d42f3fb889cba346  App/NativeReceiver.swift
+          EOF
+          shasum -a 256 -c /tmp/expected-r2-src.sha
+
+      - name: Commit r2 sources (never commit private key) and signal key fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "Identity/private.x963" .git/info/exclude || echo "Identity/private.x963" >> .git/info/exclude
+          echo "fetched $(date -u +%FT%TZ)" > ci/priv-fetched-b28r2.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/priv-fetched-b28r2.txt App/CarLinkAudioMixer.swift App/CarLinkDisconnectGuard.swift App/NativeReceiver.swift
+          git commit -m "fix: 星愿Link build28 r2 编译类型修正与混音增益恢复状态机修复 [skip ci]" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          if git ls-files --error-unmatch Identity/private.x963 >/dev/null 2>&1; then
+            echo "ERROR: private key tracked"; exit 1
+          fi
+
+      - name: Build, sign and release build28 r2
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_NUMBER: 9129
+          BRANCH_NAME: main
+          GITHUB_REF_NAME: main
+          GITHUB_REF_TYPE: branch
+          GITHUB_REPOSITORY: agrj810/CarLink-MacProbe-25
+        run: |
+          export COMMIT_SHA="$(git rev-parse HEAD)"
+          bash ci/build.sh
