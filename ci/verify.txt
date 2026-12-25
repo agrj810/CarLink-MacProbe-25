@@ -1,25 +1,25 @@
 == ipa ==
--rw-r--r--  1 runner  staff  5000661 Dec 25 00:35 CarMode-CarLinkOnly-iOS16.ipa
+-rw-r--r--  1 runner  staff  5004060 Dec 25 06:34 CarMode-CarLinkOnly-iOS16.ipa
 Archive:  CarMode-CarLinkOnly-iOS16.ipa
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-25-2026 00:35   Payload/
-        0  12-25-2026 00:35   Payload/CarMode.app/
-        0  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/
-        0  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/
-        1  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
-      337  12-25-2026 00:35   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
-    62183  12-25-2026 00:33   Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
-      726  12-25-2026 00:33   Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
-        0  12-25-2026 00:35   Payload/CarMode.app/en.lproj/
-        0  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/
-     2242  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
-        1  12-25-2026 00:35   Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
-   174399  12-25-2026 00:33   Payload/CarMode.app/en.lproj/Localizable.strings
-      891  12-25-2026 00:33   Payload/CarMode.app/en.lproj/InfoPlist.strings
-        0  12-25-2026 00:33   Payload/CarMode.app/Identity/
-      607  12-25-2026 00:33   Payload/CarMode.app/Identity/certificate.p7b
-      558  12-25-2026 00:33   Payload/CarMode.app/Identity/leaf.cer
+        0  12-25-2026 06:34   Payload/
+        0  12-25-2026 06:34   Payload/CarMode.app/
+        0  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/
+        0  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/
+        1  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
+      339  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
+    62183  12-25-2026 06:32   Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
+      726  12-25-2026 06:32   Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
+        0  12-25-2026 06:34   Payload/CarMode.app/en.lproj/
+        0  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/
+     2235  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
+   174399  12-25-2026 06:32   Payload/CarMode.app/en.lproj/Localizable.strings
+      891  12-25-2026 06:32   Payload/CarMode.app/en.lproj/InfoPlist.strings
+        0  12-25-2026 06:32   Payload/CarMode.app/Identity/
+      607  12-25-2026 06:32   Payload/CarMode.app/Identity/certificate.p7b
+      558  12-25-2026 06:32   Payload/CarMode.app/Identity/leaf.cer
 == built Info.plist ==
 {
   "BuildMachineOSBuild" => "25G342"
@@ -50,7 +50,7 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
   "CFBundleSupportedPlatforms" => [
     0 => "iPhoneOS"
   ]
-  "CFBundleVersion" => "26"
+  "CFBundleVersion" => "27"
   "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
   "DTPlatformBuild" => "23F81a"
   "DTPlatformName" => "iphoneos"
@@ -137,18 +137,18 @@ Non-fat file: dist/Payload/CarMode.app/CarMode is architecture: arm64
 </plist>
 == carlink (carmode_link ABI behind oxp-clink static lib) ==
 12
-0000000100110f5c T _cm_link_cancel
-0000000100110f88 T _cm_link_format
-000000010011107c T _cm_link_free
-00000001001110d4 T _cm_link_microphone
-0000000100111160 T _cm_link_music
-00000001001111cc T _cm_link_open
-0000000100111b1c T _cm_link_reply
-0000000100111c3c T _cm_link_request_receiver_home
-0000000100111c40 T _cm_link_video
-0000000100111cf4 T _cm_link_voice_config
-0000000100111dc8 T _cm_link_voice_packet
-0000000100111e68 T _cm_link_voice_stop
+0000000100111710 T _cm_link_cancel
+000000010011173c T _cm_link_format
+0000000100111830 T _cm_link_free
+0000000100111888 T _cm_link_microphone
+0000000100111914 T _cm_link_music
+0000000100111980 T _cm_link_open
+00000001001122d0 T _cm_link_reply
+00000001001123f0 T _cm_link_request_receiver_home
+00000001001123f4 T _cm_link_video
+00000001001124a8 T _cm_link_voice_config
+000000010011257c T _cm_link_voice_packet
+000000010011261c T _cm_link_voice_stop
 == app files ==
 dist/Payload/CarMode.app
 dist/Payload/CarMode.app/zh-Hans.lproj
