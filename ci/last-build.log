@@ -45,13 +45,28 @@ PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/buil
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-BQVT4MZV4DSGWD742362YKPOV.scan
 
-PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-C7LN266GSRODUZD96W0UNAHY6.scan
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-4WYF6BR02VXKBHYECW8CZYKCI.scan
     cd /
-    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-C7LN266GSRODUZD96W0UNAHY6.scan
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-4WYF6BR02VXKBHYECW8CZYKCI.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-Z200FRG2DPC0Q4MGMZSF6VTF.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-Z200FRG2DPC0Q4MGMZSF6VTF.scan
+
+CompileC /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'xylink' from project 'xylink')
+    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
+    
+    Using response file: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.o
 
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-2LKO71COZA2RVRD7JF4GMEI9X.scan
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-2LKO71COZA2RVRD7JF4GMEI9X.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-C7LN266GSRODUZD96W0UNAHY6.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-C7LN266GSRODUZD96W0UNAHY6.scan
 
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-ELAW9FW13KAA2NX4I1T5W02FV.scan
     cd /
@@ -60,10 +75,6 @@ PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/buil
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-CI10PCBVSELRD6QZX0VRR35GB.scan
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-CI10PCBVSELRD6QZX0VRR35GB.scan
-
-PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-4WYF6BR02VXKBHYECW8CZYKCI.scan
-    cd /
-    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-4WYF6BR02VXKBHYECW8CZYKCI.scan
 
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-7T876GJBQY7QYI6AZNJ4P5NLB.scan
     cd /
@@ -81,10 +92,6 @@ PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/buil
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-20WTJFHGFH402PQ73F9T66NSL.scan
 
-PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-Z200FRG2DPC0Q4MGMZSF6VTF.scan
-    cd /
-    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CommonCrypto-Z200FRG2DPC0Q4MGMZSF6VTF.scan
-
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-3VN927P29FVBS4PBIA2P4072W.scan
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-3VN927P29FVBS4PBIA2P4072W.scan
@@ -92,13 +99,6 @@ PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/buil
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-RZUYKPD4J23N5M03ZCSWLT37.scan
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-RZUYKPD4J23N5M03ZCSWLT37.scan
-
-CompileC /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'xylink' from project 'xylink')
-    cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
-    
-    Using response file: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
-    
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.d --serialize-diagnostics /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.dia -c /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/Sources/CTDSCarKitCrypto/TDSCarKitCrypto.c -o /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/TDSCarKitCrypto.o
 
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-34UCAK4KGDRLL62YZPZ8HFBKU.scan
     cd /
@@ -140,13 +140,13 @@ PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/buil
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-D3VZ1MMEXSY4M4DL9NMJU7OG5.scan
 
-PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-6UZNEOQPMR9EBHUHIVK9C3HP9.scan
-    cd /
-    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-6UZNEOQPMR9EBHUHIVK9C3HP9.scan
-
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-7HZSPAJH22T5HE9GD4H6HFWBC.scan
     cd /
     builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-7HZSPAJH22T5HE9GD4H6HFWBC.scan
+
+PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-6UZNEOQPMR9EBHUHIVK9C3HP9.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-6UZNEOQPMR9EBHUHIVK9C3HP9.scan
 
 PrecompileModule /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-57DZDT0UK2GQQECWKNOWNOTSK.scan
     cd /
@@ -171,25 +171,25 @@ Ignoring --strip-bitcode because --sign was not passed
 ExtractAppIntentsMetadata (in target 'xylink' from project 'xylink')
     cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name xylink --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier dev.xylink.carlink --output /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/xylink --dependency-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/xylink_dependency_info.dat --stringsdata-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/xylink.SwiftFileList --metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/xylink.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/xylink.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/Objects-normal/arm64/xylink.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-25 09:21:44.178 appintentsmetadataprocessor[22132:59871] Starting appintentsmetadataprocessor export
-2026-12-25 09:21:44.259 appintentsmetadataprocessor[22132:59871] Writing Metadata.appintents
-2026-12-25 09:21:44.260 appintentsmetadataprocessor[22132:59871] Metadata root: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Metadata.appintents
+2026-12-25 09:58:08.960 appintentsmetadataprocessor[25439:67303] Starting appintentsmetadataprocessor export
+2026-12-25 09:58:09.117 appintentsmetadataprocessor[25439:67303] Writing Metadata.appintents
+2026-12-25 09:58:09.117 appintentsmetadataprocessor[25439:67303] Metadata root: /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Metadata.appintents
 
 AppIntentsSSUTraining (in target 'xylink' from project 'xylink')
     cd /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Info.plist --temp-dir-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/ssu --bundle-id dev.xylink.carlink --product-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app --extracted-metadata-path /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Metadata.appintents --metadata-file-list /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/xylink.DependencyMetadataFileList --source-file /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Info.plist --archive-ssu-assets
-2026-12-25 09:21:44.343 appintentsnltrainingprocessor[22133:59874] Parsing options for appintentsnltrainingprocessor
-2026-12-25 09:21:44.344 appintentsnltrainingprocessor[22133:59874] Starting AppIntents SSU YAML Generation
-2026-12-25 09:21:44.375 appintentsnltrainingprocessor[22133:59874] Training '${+applicationName} 启动本机 CarPlay' for zh-Hans
-2026-12-25 09:21:44.375 appintentsnltrainingprocessor[22133:59874] Training '${+applicationName} 启动本机 CarPlay' for en
-2026-12-25 09:21:44.375 appintentsnltrainingprocessor[22133:59874] Training '${+applicationName} 停止 CarPlay' for zh-Hans
-2026-12-25 09:21:44.375 appintentsnltrainingprocessor[22133:59874] Training '${+applicationName} 停止 CarPlay' for en
-2026-12-25 09:21:44.376 appintentsnltrainingprocessor[22133:59874] Training Negative Phrases '' for zh-Hans
-2026-12-25 09:21:44.376 appintentsnltrainingprocessor[22133:59874] Training Negative Phrases '' for en
-2026-12-25 09:21:44.378 appintentsnltrainingprocessor[22133:59874] Application name '星愿Link' for zh-Hans
-2026-12-25 09:21:44.378 appintentsnltrainingprocessor[22133:59874] Application name '星愿Link' for en
-2026-12-25 09:21:44.409 appintentsnltrainingprocessor[22133:59874] Generated AppIntents SSU YAML files in file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/ssu/
-2026-12-25 09:21:44.409 appintentsnltrainingprocessor[22133:59874] Copied AppIntents SSU YAML files to file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Metadata.appintents/
+2026-12-25 09:58:09.405 appintentsnltrainingprocessor[25495:67428] Parsing options for appintentsnltrainingprocessor
+2026-12-25 09:58:09.406 appintentsnltrainingprocessor[25495:67428] Starting AppIntents SSU YAML Generation
+2026-12-25 09:58:09.475 appintentsnltrainingprocessor[25495:67428] Training '${+applicationName} 启动本机 CarPlay' for zh-Hans
+2026-12-25 09:58:09.477 appintentsnltrainingprocessor[25495:67428] Training '${+applicationName} 启动本机 CarPlay' for en
+2026-12-25 09:58:09.477 appintentsnltrainingprocessor[25495:67428] Training '${+applicationName} 停止 CarPlay' for zh-Hans
+2026-12-25 09:58:09.477 appintentsnltrainingprocessor[25495:67428] Training '${+applicationName} 停止 CarPlay' for en
+2026-12-25 09:58:09.478 appintentsnltrainingprocessor[25495:67428] Training Negative Phrases '' for zh-Hans
+2026-12-25 09:58:09.479 appintentsnltrainingprocessor[25495:67428] Training Negative Phrases '' for en
+2026-12-25 09:58:09.484 appintentsnltrainingprocessor[25495:67428] Application name '星愿Link' for zh-Hans
+2026-12-25 09:58:09.485 appintentsnltrainingprocessor[25495:67428] Application name '星愿Link' for en
+2026-12-25 09:58:09.577 appintentsnltrainingprocessor[25495:67428] Generated AppIntents SSU YAML files in file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Intermediates.noindex/xylink.build/Release-iphoneos/xylink.build/ssu/
+2026-12-25 09:58:09.591 appintentsnltrainingprocessor[25495:67428] Copied AppIntents SSU YAML files to file:///Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/Metadata.appintents/
 Archiving all locales.
 [------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢------------------------------] 50% archiving zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived zh-Hans[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 2 locales/Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/en.lproj/nlu.appintents
 /Users/runner/work/CarLink-MacProbe-25/CarLink-MacProbe-25/build/dd/Build/Products/Release-iphoneos/xylink.app/en.lproj/nlu.appintents/60dd148b44f50add8991843209bb3cda.version

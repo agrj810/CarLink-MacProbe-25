@@ -1,25 +1,25 @@
 == ipa ==
--rw-r--r--  1 runner  staff  5946471 Dec 25 09:21 XYLink-iOS16.ipa
+-rw-r--r--  1 runner  staff  5929210 Dec 25 09:58 XYLink-iOS16.ipa
 Archive:  XYLink-iOS16.ipa
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-25-2026 09:21   Payload/
-        0  12-25-2026 09:21   Payload/xylink.app/
-        0  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/
-        0  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/
-      331  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
-        1  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/91e2fbb611e248e2b9e8565e7b5d3623.version
-    62183  12-25-2026 09:19   Payload/xylink.app/zh-Hans.lproj/Localizable.strings
-      726  12-25-2026 09:19   Payload/xylink.app/zh-Hans.lproj/InfoPlist.strings
-  4768576  12-25-2026 09:21   Payload/xylink.app/xylink
-        0  12-25-2026 09:21   Payload/xylink.app/en.lproj/
-        0  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/
-     2225  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/nlu.lzfse
-        1  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/60dd148b44f50add8991843209bb3cda.version
-   174399  12-25-2026 09:19   Payload/xylink.app/en.lproj/Localizable.strings
-      891  12-25-2026 09:19   Payload/xylink.app/en.lproj/InfoPlist.strings
-        0  12-25-2026 09:19   Payload/xylink.app/Identity/
-      607  12-25-2026 09:19   Payload/xylink.app/Identity/certificate.p7b
+        0  12-25-2026 09:58   Payload/
+        0  12-25-2026 09:58   Payload/xylink.app/
+        0  12-25-2026 09:58   Payload/xylink.app/zh-Hans.lproj/
+        0  12-25-2026 09:58   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/
+      331  12-25-2026 09:58   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 09:58   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/91e2fbb611e248e2b9e8565e7b5d3623.version
+    53544  12-25-2026 09:56   Payload/xylink.app/zh-Hans.lproj/Localizable.strings
+      646  12-25-2026 09:56   Payload/xylink.app/zh-Hans.lproj/InfoPlist.strings
+  4762192  12-25-2026 09:58   Payload/xylink.app/xylink
+        0  12-25-2026 09:58   Payload/xylink.app/en.lproj/
+        0  12-25-2026 09:58   Payload/xylink.app/en.lproj/nlu.appintents/
+     2224  12-25-2026 09:58   Payload/xylink.app/en.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 09:58   Payload/xylink.app/en.lproj/nlu.appintents/60dd148b44f50add8991843209bb3cda.version
+   147924  12-25-2026 09:56   Payload/xylink.app/en.lproj/Localizable.strings
+      738  12-25-2026 09:56   Payload/xylink.app/en.lproj/InfoPlist.strings
+        0  12-25-2026 09:56   Payload/xylink.app/Identity/
+      607  12-25-2026 09:56   Payload/xylink.app/Identity/certificate.p7b
 == built Info.plist ==
 {
   "BuildMachineOSBuild" => "25G342"
@@ -50,7 +50,7 @@ Archive:  XYLink-iOS16.ipa
   "CFBundleSupportedPlatforms" => [
     0 => "iPhoneOS"
   ]
-  "CFBundleVersion" => "28"
+  "CFBundleVersion" => "29"
   "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
   "DTPlatformBuild" => "23F81a"
   "DTPlatformName" => "iphoneos"
@@ -137,18 +137,18 @@ Non-fat file: dist/Payload/xylink.app/xylink is architecture: arm64
 </plist>
 == carlink (carmode_link ABI behind oxp-clink static lib) ==
 12
-0000000100117608 T _cm_link_cancel
-0000000100117634 T _cm_link_format
-0000000100117728 T _cm_link_free
-0000000100117780 T _cm_link_microphone
-000000010011780c T _cm_link_music
-0000000100117878 T _cm_link_open
-00000001001181c8 T _cm_link_reply
-00000001001182e8 T _cm_link_request_receiver_home
-00000001001182ec T _cm_link_video
-00000001001183a0 T _cm_link_voice_config
-0000000100118474 T _cm_link_voice_packet
-0000000100118514 T _cm_link_voice_stop
+0000000100116304 T _cm_link_cancel
+0000000100116330 T _cm_link_format
+0000000100116424 T _cm_link_free
+000000010011647c T _cm_link_microphone
+0000000100116508 T _cm_link_music
+0000000100116574 T _cm_link_open
+0000000100116ec4 T _cm_link_reply
+0000000100116fe4 T _cm_link_request_receiver_home
+0000000100116fe8 T _cm_link_video
+000000010011709c T _cm_link_voice_config
+0000000100117170 T _cm_link_voice_packet
+0000000100117210 T _cm_link_voice_stop
 == app files ==
 dist/Payload/xylink.app
 dist/Payload/xylink.app/zh-Hans.lproj
