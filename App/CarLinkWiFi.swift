@@ -84,7 +84,7 @@ enum CarLinkWiFi {
         private let onLog: (String) -> Void
         private let onFinish: (Result<Void, CarLinkWiFiError>) -> Void
         private let queue = DispatchQueue(label: "CarLinkWiFi.route")
-        private let pathMonitor = NWPathMonitor(requiredInterfaceType: .wifi)
+        private let pathMonitor = Network.NWPathMonitor(requiredInterfaceType: .wifi)
         private let started = Date()
         private let initialLocal: String?
         private let netmask: UInt32
@@ -194,7 +194,8 @@ enum CarLinkWiFi {
             }
             if ssidReady && pathOK, let local = localIP, let gw = matchedGateway {
                 onLog(String(format: "路由检查通过：耗时 %.2fs，SSID=%@，本机=%@，网关=%@，0x5703 共发 %d 次", elapsed, ssid, local, gw, sent))
-                finish(.success(()))
+                let readyResult: Result<Void, CarLinkWiFiError> = .success(Void())
+                finish(readyResult)
                 return
             }
             scheduleNext()
@@ -211,7 +212,7 @@ enum CarLinkWiFi {
             return UInt32(bigEndian: addr.s_addr)
         }
 
-        private static func ipv4Gateways(_ path: NWPath) -> [String] {
+        private static func ipv4Gateways(_ path: Network.NWPath) -> [String] {
             path.gateways.compactMap { endpoint in
                 guard case .hostPort(host: .ipv4(let address), port: _) = endpoint else { return nil }
                 let raw = String(describing: address).components(separatedBy: "%")[0]
