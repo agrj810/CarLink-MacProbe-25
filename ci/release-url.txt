@@ -1,1 +1,1 @@
-https://github.com/agrj810/CarLink-MacProbe-25/releases/tag/carlink-only-build-9027
+https://github.com/agrj810/CarLink-MacProbe-25/releases/tag/xylink-1.0.0-build-9129

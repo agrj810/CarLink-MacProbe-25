@@ -1,30 +1,30 @@
 == ipa ==
--rw-r--r--  1 runner  staff  5004060 Dec 25 06:34 CarMode-CarLinkOnly-iOS16.ipa
-Archive:  CarMode-CarLinkOnly-iOS16.ipa
+-rw-r--r--  1 runner  staff  5946471 Dec 25 09:21 XYLink-iOS16.ipa
+Archive:  XYLink-iOS16.ipa
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-25-2026 06:34   Payload/
-        0  12-25-2026 06:34   Payload/CarMode.app/
-        0  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/
-        0  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/
-        1  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
-      339  12-25-2026 06:34   Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
-    62183  12-25-2026 06:32   Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
-      726  12-25-2026 06:32   Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
-        0  12-25-2026 06:34   Payload/CarMode.app/en.lproj/
-        0  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/
-     2235  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
-        1  12-25-2026 06:34   Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
-   174399  12-25-2026 06:32   Payload/CarMode.app/en.lproj/Localizable.strings
-      891  12-25-2026 06:32   Payload/CarMode.app/en.lproj/InfoPlist.strings
-        0  12-25-2026 06:32   Payload/CarMode.app/Identity/
-      607  12-25-2026 06:32   Payload/CarMode.app/Identity/certificate.p7b
-      558  12-25-2026 06:32   Payload/CarMode.app/Identity/leaf.cer
+        0  12-25-2026 09:21   Payload/
+        0  12-25-2026 09:21   Payload/xylink.app/
+        0  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/
+        0  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/
+      331  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 09:21   Payload/xylink.app/zh-Hans.lproj/nlu.appintents/91e2fbb611e248e2b9e8565e7b5d3623.version
+    62183  12-25-2026 09:19   Payload/xylink.app/zh-Hans.lproj/Localizable.strings
+      726  12-25-2026 09:19   Payload/xylink.app/zh-Hans.lproj/InfoPlist.strings
+  4768576  12-25-2026 09:21   Payload/xylink.app/xylink
+        0  12-25-2026 09:21   Payload/xylink.app/en.lproj/
+        0  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/
+     2225  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/nlu.lzfse
+        1  12-25-2026 09:21   Payload/xylink.app/en.lproj/nlu.appintents/60dd148b44f50add8991843209bb3cda.version
+   174399  12-25-2026 09:19   Payload/xylink.app/en.lproj/Localizable.strings
+      891  12-25-2026 09:19   Payload/xylink.app/en.lproj/InfoPlist.strings
+        0  12-25-2026 09:19   Payload/xylink.app/Identity/
+      607  12-25-2026 09:19   Payload/xylink.app/Identity/certificate.p7b
 == built Info.plist ==
 {
   "BuildMachineOSBuild" => "25G342"
-  "CFBundleDisplayName" => "CarMode CarLink"
-  "CFBundleExecutable" => "CarMode"
+  "CFBundleDisplayName" => "星愿Link"
+  "CFBundleExecutable" => "xylink"
   "CFBundleIcons" => {
     "CFBundlePrimaryIcon" => {
       "CFBundleIconFiles" => [
@@ -42,15 +42,15 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
       "CFBundleIconName" => "AppIcon"
     }
   }
-  "CFBundleIdentifier" => "dev.carmode.carlink"
+  "CFBundleIdentifier" => "dev.xylink.carlink"
   "CFBundleInfoDictionaryVersion" => "6.0"
-  "CFBundleName" => "CarMode"
+  "CFBundleName" => "星愿Link"
   "CFBundlePackageType" => "APPL"
-  "CFBundleShortVersionString" => "1.1.2"
+  "CFBundleShortVersionString" => "1.0.0"
   "CFBundleSupportedPlatforms" => [
     0 => "iPhoneOS"
   ]
-  "CFBundleVersion" => "27"
+  "CFBundleVersion" => "28"
   "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
   "DTPlatformBuild" => "23F81a"
   "DTPlatformName" => "iphoneos"
@@ -78,7 +78,7 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
       "UIWindowSceneSessionRoleApplication" => [
         0 => {
           "UISceneConfigurationName" => "Receiver"
-          "UISceneDelegateClassName" => "CarMode.SceneDelegate"
+          "UISceneDelegateClassName" => "xylink.SceneDelegate"
         }
       ]
     }
@@ -105,7 +105,7 @@ Archive:  CarMode-CarLinkOnly-iOS16.ipa
   ]
 }
 == binary ==
-Non-fat file: dist/Payload/CarMode.app/CarMode is architecture: arm64
+Non-fat file: dist/Payload/xylink.app/xylink is architecture: arm64
       cmd LC_BUILD_VERSION
   cmdsize 32
  platform 2
@@ -119,13 +119,13 @@ Non-fat file: dist/Payload/CarMode.app/CarMode is architecture: arm64
 	<key>get-task-allow</key>
 	<true/>
 	<key>application-identifier</key>
-	<string>CMODE16APP.dev.carmode.carlink</string>
+	<string>CMODE16APP.dev.xylink.carlink</string>
 	<key>com.apple.developer.team-identifier</key>
 	<string>CMODE16APP</string>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>CMODE16APP.dev.carmode.carlink</string>
-		<string>dev.carmode.carlink</string>
+		<string>CMODE16APP.dev.xylink.carlink</string>
+		<string>dev.xylink.carlink</string>
 	</array>
 	<key>com.apple.developer.networking.HotspotConfiguration</key>
 	<true/>
@@ -137,43 +137,43 @@ Non-fat file: dist/Payload/CarMode.app/CarMode is architecture: arm64
 </plist>
 == carlink (carmode_link ABI behind oxp-clink static lib) ==
 12
-0000000100111710 T _cm_link_cancel
-000000010011173c T _cm_link_format
-0000000100111830 T _cm_link_free
-0000000100111888 T _cm_link_microphone
-0000000100111914 T _cm_link_music
-0000000100111980 T _cm_link_open
-00000001001122d0 T _cm_link_reply
-00000001001123f0 T _cm_link_request_receiver_home
-00000001001123f4 T _cm_link_video
-00000001001124a8 T _cm_link_voice_config
-000000010011257c T _cm_link_voice_packet
-000000010011261c T _cm_link_voice_stop
+0000000100117608 T _cm_link_cancel
+0000000100117634 T _cm_link_format
+0000000100117728 T _cm_link_free
+0000000100117780 T _cm_link_microphone
+000000010011780c T _cm_link_music
+0000000100117878 T _cm_link_open
+00000001001181c8 T _cm_link_reply
+00000001001182e8 T _cm_link_request_receiver_home
+00000001001182ec T _cm_link_video
+00000001001183a0 T _cm_link_voice_config
+0000000100118474 T _cm_link_voice_packet
+0000000100118514 T _cm_link_voice_stop
 == app files ==
-dist/Payload/CarMode.app
-dist/Payload/CarMode.app/zh-Hans.lproj
-dist/Payload/CarMode.app/zh-Hans.lproj/nlu.appintents
-dist/Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/e1bbc997dfa4c203cd5f72a6cb39793e.version
-dist/Payload/CarMode.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
-dist/Payload/CarMode.app/zh-Hans.lproj/Localizable.strings
-dist/Payload/CarMode.app/zh-Hans.lproj/InfoPlist.strings
-dist/Payload/CarMode.app/en.lproj
-dist/Payload/CarMode.app/en.lproj/nlu.appintents
-dist/Payload/CarMode.app/en.lproj/nlu.appintents/nlu.lzfse
-dist/Payload/CarMode.app/en.lproj/nlu.appintents/e2f8058ab674e30d7cdc04fa5c6133bc.version
-dist/Payload/CarMode.app/en.lproj/Localizable.strings
-dist/Payload/CarMode.app/en.lproj/InfoPlist.strings
-dist/Payload/CarMode.app/Identity
-dist/Payload/CarMode.app/Identity/certificate.p7b
-dist/Payload/CarMode.app/Identity/leaf.cer
-dist/Payload/CarMode.app/Identity/private.x963
-dist/Payload/CarMode.app/Metadata.appintents
-dist/Payload/CarMode.app/Metadata.appintents/version.json
-dist/Payload/CarMode.app/Metadata.appintents/root.ssu.yaml
-dist/Payload/CarMode.app/Metadata.appintents/extract.actionsdata
-dist/Payload/CarMode.app/AppIcon60x60@2x.png
-dist/Payload/CarMode.app/Assets.car
-dist/Payload/CarMode.app/AppIcon76x76@2x~ipad.png
-dist/Payload/CarMode.app/CarMode
-dist/Payload/CarMode.app/Info.plist
-dist/Payload/CarMode.app/PkgInfo
+dist/Payload/xylink.app
+dist/Payload/xylink.app/zh-Hans.lproj
+dist/Payload/xylink.app/zh-Hans.lproj/nlu.appintents
+dist/Payload/xylink.app/zh-Hans.lproj/nlu.appintents/nlu.lzfse
+dist/Payload/xylink.app/zh-Hans.lproj/nlu.appintents/91e2fbb611e248e2b9e8565e7b5d3623.version
+dist/Payload/xylink.app/zh-Hans.lproj/Localizable.strings
+dist/Payload/xylink.app/zh-Hans.lproj/InfoPlist.strings
+dist/Payload/xylink.app/xylink
+dist/Payload/xylink.app/en.lproj
+dist/Payload/xylink.app/en.lproj/nlu.appintents
+dist/Payload/xylink.app/en.lproj/nlu.appintents/nlu.lzfse
+dist/Payload/xylink.app/en.lproj/nlu.appintents/60dd148b44f50add8991843209bb3cda.version
+dist/Payload/xylink.app/en.lproj/Localizable.strings
+dist/Payload/xylink.app/en.lproj/InfoPlist.strings
+dist/Payload/xylink.app/Identity
+dist/Payload/xylink.app/Identity/certificate.p7b
+dist/Payload/xylink.app/Identity/leaf.cer
+dist/Payload/xylink.app/Identity/private.x963
+dist/Payload/xylink.app/Metadata.appintents
+dist/Payload/xylink.app/Metadata.appintents/version.json
+dist/Payload/xylink.app/Metadata.appintents/root.ssu.yaml
+dist/Payload/xylink.app/Metadata.appintents/extract.actionsdata
+dist/Payload/xylink.app/AppIcon60x60@2x.png
+dist/Payload/xylink.app/Assets.car
+dist/Payload/xylink.app/AppIcon76x76@2x~ipad.png
+dist/Payload/xylink.app/Info.plist
+dist/Payload/xylink.app/PkgInfo
