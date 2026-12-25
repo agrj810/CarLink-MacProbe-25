@@ -6,7 +6,7 @@ import AVFoundation
 final class CarLinkVoice {
     private let emit: (Data, Int64) -> Void
     private let label: String
-    private let queue = DispatchQueue(label: "CarMode.CarLinkVoice", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "xylink.CarLinkVoice", qos: .userInteractive)
     private let outputFormat: AVAudioFormat
     private var converter: AVAudioConverter?
     private var inputFormat: AVAudioFormat?

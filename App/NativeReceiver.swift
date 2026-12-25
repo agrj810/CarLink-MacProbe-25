@@ -48,13 +48,17 @@ private func recordPerformance(arrival: Double, bytes: Int, work: Double) {
     private var airPlayIdentity: AirPlayCredentials?
     private lazy var carLinkOutput = CarLinkOutput(queue: queue)
     private var carLinkMusic: CarLinkMusic?
-    /// CarLink voice stream 1：导航/提示音（CarPlay type 101），不请求车机麦克风。
-    private var carLinkAlertVoice: CarLinkVoice?
+    /// 导航/提示音（CarPlay type 101）与音乐实时混音器：统一走车机音乐 AAC 通道，不使用语音流 1。
+    private var carLinkAudioMixer: CarLinkAudioMixer?
     /// CarLink voice stream 2：通话/Siri（CarPlay type 100），活跃时请求车机麦克风。
     private var carLinkCallVoice: CarLinkVoice?
     /// 已向 CarLink 原生层登记的语音流；静默时 stopVoice 释放，下一次活跃前重新 configureVoice。
     private var carLinkConfiguredVoiceStreams = Set<UInt32>()
+    private var mediaSessionConnectionIDs = Set<UUID>()
+    private var lastDeliveredMediaActive = false
     var onCarLinkState: ((String) -> Void)?
+    /// 主线程回调：已建立媒体会话（state.media 非空）的控制连接集合是否非空。
+    var onMediaControlActive: ((Bool) -> Void)?
     var onCarLinkPairing: ((CarLinkOutput.PairingRequest, UUID) -> Void)?
     var onCarLinkPairingEnded: (() -> Void)?
     var onCarLinkPairingInvalid: (() -> Void)?
@@ -105,7 +109,8 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                             self?.queue.async { [weak self] in
                                 guard let self else { return }
                                 self.carLinkConfiguredVoiceStreams.removeAll()
-                                self.log(CWL("CarLink 连接中断：释放语音流登记，重连后按需恢复"))
+                                self.carLinkAudioMixer?.flushBuffers()
+                                self.log(CWL("CarLink 连接中断：清空混音残留并释放通话语音流登记，重连后按需恢复"))
                             }
                         }
                         self.carLinkOutput.onPlaying = { [weak self] in
@@ -113,7 +118,6 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                             self?.queue.async { [weak self] in
                                 guard let self else { return }
                                 let streams: [(UInt32, Bool)] = [
-                                    (1, self.carLinkAlertVoice?.isActive == true),
                                     (2, self.carLinkCallVoice?.isActive == true)
                                 ]
                                 for (stream, active) in streams where active {
@@ -163,8 +167,8 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                                 self?.activeMedia?.injectCarMicrophone(data)
                             }
                         }
-                        self.carLinkAlertVoice?.end()
-                        self.carLinkAlertVoice = nil
+                        self.carLinkAudioMixer?.stop()
+                        self.carLinkAudioMixer = nil
                         self.carLinkCallVoice?.end()
                         self.carLinkCallVoice = nil
                         self.carLinkOutput.start(localIP: localIP, peerIP: peerIP, port: port,
@@ -173,35 +177,11 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                         // 语音流按需登记：首次收到语音包时再 configureVoice，静默后 stopVoice，
                         // 避免空闲时在原生 VoiceDelivery 里留下永不结束的无声流。
                         self.carLinkConfiguredVoiceStreams.removeAll()
-                        let alertReady = true
+                        let mixer = CarLinkAudioMixer(music: music)
+                        mixer.onLog = { [weak self] message in self?.log(message) }
+                        mixer.start()
+                        self.carLinkAudioMixer = mixer
                         let callReady = true
-                        if alertReady {
-                            let voice = CarLinkVoice(label: "导航/提示音(流1)") { [weak self] data, pts in
-                                self?.queue.async { [weak self] in
-                                    guard let self, self.generation == run else { return }
-                                    self.carLinkOutput.appendVoice(data, ptsMs: pts, stream: 1)
-                                }
-                            }
-                            voice.onLog = { [weak self] message in self?.log(message) }
-                            voice.onActiveChange = { [weak self] active in
-                                self?.queue.async { [weak self] in
-                                    guard let self, self.generation == run else { return }
-                                    if active {
-                                        if !self.carLinkConfiguredVoiceStreams.contains(1) {
-                                            if self.carLinkOutput.configureVoice(stream: 1, sampleRate: 16000, channels: 1) {
-                                                self.carLinkConfiguredVoiceStreams.insert(1)
-                                            } else {
-                                                self.log(CWL("CarLink 导航/提示音语音流 1 登记失败"))
-                                            }
-                                        }
-                                    } else if self.carLinkConfiguredVoiceStreams.remove(1) != nil {
-                                        self.carLinkOutput.stopVoice(stream: 1)
-                                        self.log(CWL("CarLink 导航/提示音通道静默：释放语音流 1"))
-                                    }
-                                }
-                            }
-                            self.carLinkAlertVoice = voice
-                        }
                         if callReady {
                             let voice = CarLinkVoice(label: "通话/Siri(流2)") { [weak self] data, pts in
                                 self?.queue.async { [weak self] in
@@ -233,9 +213,9 @@ func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, ad
                             }
                             self.carLinkCallVoice = voice
                         }
-                        self.log(alertReady && callReady
-                                 ? CWL("CarLink 双通道路由已就绪：音乐 AAC 48 kHz 双声道 + 双路语音 PCM S16LE 16 kHz 单声道（导航/提示音→流1，通话/Siri→流2）")
-                                 : CWL("CarLink 语音 PCM 通道不完整（导航=\(alertReady)，通话=\(callReady)），仅保留可用通道"))
+                        self.log(callReady
+                                 ? CWL("CarLink 音频路由已就绪：音乐+导航混音 AAC 48 kHz 双声道（提示音人声时媒体压至 60%，结束后恢复），通话/Siri 走语音流 2")
+                                 : CWL("CarLink 音频路由异常：通话语音通道未初始化"))
                     } else {
                         DispatchQueue.main.async { [weak self] in
                             self?.onCarLinkState?(CWL("未找到有效的 CarLink 车机地址，请重新连接车机 Wi-Fi 后重试。"))
@@ -321,6 +301,7 @@ private func listen(configuration: ReceiverConfiguration, identity: AccessoryIde
                         self.receive(connection, id: id, state: state, configuration: configuration, identity: identity)
                     case .failed, .cancelled:
                         state.media?.stop(); self.sessions.removeValue(forKey: id); self.connections.removeValue(forKey: id)
+                        self.mediaSessionConnectionIDs.remove(id); self.notifyMediaControlActive()
                     default: break
                     }
                 }
@@ -435,11 +416,12 @@ private func stopOnQueue() {
         carLinkOutput.stop()
         carLinkMusic?.end()
         carLinkMusic = nil
-        carLinkAlertVoice?.end()
-        carLinkAlertVoice = nil
+        carLinkAudioMixer?.stop()
+        carLinkAudioMixer = nil
         carLinkCallVoice?.end()
         carLinkCallVoice = nil
         carLinkConfiguredVoiceStreams.removeAll()
+        mediaSessionConnectionIDs.removeAll()
         #if DEBUG
         diagnosticStarted = ProcessInfo.processInfo.systemUptime
         diagnosticFrames = 0; diagnosticBytes = 0; diagnosticPreviousArrival = nil
@@ -515,6 +497,15 @@ private func receive(_ connection: NWConnection, id: UUID, state: SessionState,
     }
 private func finishReceive(_ connection: NWConnection, id: UUID, state: SessionState) {
         connection.cancel(); connections.removeValue(forKey: id)
+        mediaSessionConnectionIDs.remove(id); notifyMediaControlActive()
+    }
+    private func notifyMediaControlActive() {
+        let active = !mediaSessionConnectionIDs.isEmpty
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.lastDeliveredMediaActive != active else { return }
+            self.lastDeliveredMediaActive = active
+            self.onMediaControlActive?(active)
+        }
     }
 private func respond(_ request: RTSPRequest, state: SessionState, configuration: ReceiverConfiguration,
                          identity: AccessoryIdentity) throws -> RTSPResponse {
@@ -532,16 +523,20 @@ private func respond(_ request: RTSPRequest, state: SessionState, configuration:
                 let carLinkActive = configuration.carLinkHeadUnitAddress != nil || configuration.carLinkHandoff != nil
                 media.useCarLinkMicrophone = carLinkActive
                 if carLinkActive {
-                    media.onCarLinkMusic = { [weak self] stream, pcm, _, first in
-                        self?.carLinkMusic?.write(pcm, source: stream, first: first)
+                    media.onCarLinkMusic = { [weak self] _, pcm, _, _ in
+                        guard let self else { return }
+                        if let mixer = self.carLinkAudioMixer {
+                            mixer.writeMusic(pcm)
+                        } else {
+                            self.carLinkMusic?.write(pcm, source: 0, first: false)
+                        }
                     }
                     media.onCarLinkVoice = { [weak self] stream, _, buffer, stamp in
                         guard let self else { return }
-                        let pts = Int64(stamp / 1000)
                         if stream == 101 {
-                            self.carLinkAlertVoice?.write(buffer, ptsMs: pts)
+                            self.carLinkAudioMixer?.writeNav(buffer)
                         } else {
-                            self.carLinkCallVoice?.write(buffer, ptsMs: pts)
+                            self.carLinkCallVoice?.write(buffer, ptsMs: Int64(stamp / 1000))
                         }
                     }
                 }
@@ -568,6 +563,8 @@ private func respond(_ request: RTSPRequest, state: SessionState, configuration:
                     DispatchQueue.main.async { [weak self] in self?.onVideo?(data, codec) }
                 }
                 state.media = media
+                mediaSessionConnectionIDs.insert(id)
+                notifyMediaControlActive()
             }
             do {
                 return RTSPResponse(body: try state.media!.setup(request.body), contentType: "application/x-apple-binary-plist")

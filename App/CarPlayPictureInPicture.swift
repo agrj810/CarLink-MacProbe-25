@@ -4,7 +4,7 @@ import UIKit
 
 /// 画中画保活（静态“保持中”卡片版）：
 /// - 不再以 `AVSampleBufferDisplayLayer` 作为内容源，画中画与视频解码管线彻底脱钩；
-/// - 小窗只显示一张自绘的 CarMode CarLink / 保持中 卡片，后台不会持续渲染 CarPlay 视频；
+/// - 小窗只显示一张自绘的 星愿Link / 保持中 卡片，后台不会持续渲染 CarPlay 视频；
 /// - 不采集麦克风、不切换通话音频模式，音频会话沿用 .playback + .mixWithOthers；
 /// - 源视图由 ReceiverViewController 作为正常界面成员托管的透明视图提供。
 final class CarPlayPictureInPicture: NSObject {
@@ -271,7 +271,7 @@ private final class KeepAliveContentViewController: AVPictureInPictureVideoCallV
         preferredContentSize = CGSize(width: 320, height: 180)
 
         let title = UILabel()
-        title.text = "CarMode CarLink"
+        title.text = "星愿Link"
         title.font = .systemFont(ofSize: 20, weight: .semibold)
         title.textColor = UIColor(red: 1.0, green: 0.62, blue: 0.34, alpha: 1.0)
         let subtitle = UILabel()

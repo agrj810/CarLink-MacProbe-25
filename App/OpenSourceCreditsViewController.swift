@@ -30,10 +30,7 @@ final class OpenSourceCreditsViewController: UITableViewController {
                     url: "https://github.com/shilapi/xcertplay"),
             Project(name: "OpenXPlay-Stream",
                     note: "OpenXPlay · oxp-core / oxp-media / oxp-clink，CarLink 直连协议栈（AGPL-3.0）",
-                    url: "https://github.com/OpenXPlay/OpenXPlay-Stream"),
-            Project(name: "CabinPlay",
-                    note: "CabinPlay.org · 吉利车标资源、CarLink 帧桥 IDR 预滚与画中画方案参考（AGPL-3.0-only）",
-                    url: "https://github.com/agrj810/Cabinplay_ios16")
+                    url: "https://github.com/OpenXPlay/OpenXPlay-Stream")
         ]),
         Group(title: "基础库", projects: [
             Project(name: "BigInt",
@@ -71,7 +68,7 @@ final class OpenSourceCreditsViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         guard section == groups.count - 1 else { return nil }
-        return CWL("以上仅列出当前 CarLink-only 版本实际保留或参考的开源组件。各项目版权与许可归原作者所有。")
+        return CWL("以上仅列出当前星愿Link 版本实际保留或参考的开源组件。各项目版权与许可归原作者所有。")
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

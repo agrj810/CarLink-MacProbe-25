@@ -21,4 +21,4 @@ CarMode CarLink-only embeds OpenXPlay-Stream oxp-core, oxp-media and oxp-clink (
 for CarLink direct connectivity via the carmode_link C bridge.
 https://github.com/OpenXPlay/OpenXPlay-Stream
 
-See THIRD_PARTY_NOTICES-CarMode.txt for the consolidated CarLink-only notices, including CarWithin and CabinPlay.
+See THIRD_PARTY_NOTICES-CarMode.txt for the consolidated CarLink-only notices, including CarWithin.

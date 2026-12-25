@@ -1,18 +1,18 @@
-name: CarMode
+name: xylink
 options:
-  bundleIdPrefix: dev.carmode
+  bundleIdPrefix: dev.xylink
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
   developmentLanguage: zh-Hans
 targets:
-  CarMode:
+  xylink:
     type: application
     platform: iOS
     sources:
       - path: App
         excludes:
-          - "Info-CarMode.plist"
+          - "Info-XYLink.plist"
           - "*.entitlements"
           - "*.xcconfig"
           - "TDSCarKit-Bridging-Header.h"
@@ -31,9 +31,9 @@ targets:
       Release: App/CarLinkDirect.xcconfig
     settings:
       base:
-        PRODUCT_NAME: CarMode
-        PRODUCT_BUNDLE_IDENTIFIER: dev.carmode.carlink
-        INFOPLIST_FILE: App/Info-CarMode.plist
+        PRODUCT_NAME: xylink
+        PRODUCT_BUNDLE_IDENTIFIER: dev.xylink.carlink
+        INFOPLIST_FILE: App/Info-XYLink.plist
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_OBJC_BRIDGING_HEADER: App/TDSCarKit-Bridging-Header.h
         CODE_SIGN_ENTITLEMENTS: ci/entitlements.plist

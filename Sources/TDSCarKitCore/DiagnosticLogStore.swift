@@ -35,7 +35,7 @@ public final class DiagnosticLogStore {
     private let userDefaults: UserDefaults
     private let calendar: Calendar
     private let keepsBasicLog: Bool
-    private let queue = DispatchQueue(label: "CarWithin.diagnostic-log", qos: .utility)
+    private let queue = DispatchQueue(label: "xylink.diagnostic-log", qos: .utility)
     private var lastPrunedDebugFile: URL?
 
     public init(directory: URL, userDefaults: UserDefaults = .standard, calendar: Calendar = .current,
@@ -167,7 +167,7 @@ public final class DiagnosticLogStore {
                 return
             }
             let chronological = files.reversed()
-            let exportURL = temporaryDirectory.appendingPathComponent("CarWithin-diagnostics.txt")
+            let exportURL = temporaryDirectory.appendingPathComponent("xylink-diagnostics.txt")
             do {
                 try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
                 try Data().write(to: exportURL, options: .atomic)
@@ -197,7 +197,7 @@ public final class DiagnosticLogStore {
                 return
             }
             let content = lines.map(Self.redactCredentials).joined(separator: "\n") + "\n"
-            let url = temporaryDirectory.appendingPathComponent("CarWithin-diagnostics.txt")
+            let url = temporaryDirectory.appendingPathComponent("xylink-diagnostics.txt")
             do {
                 try FileManager.default.createDirectory(at: temporaryDirectory, withIntermediateDirectories: true)
                 try Data(content.utf8).write(to: url, options: .atomic)
@@ -230,7 +230,7 @@ public final class DiagnosticLogStore {
         let year = components.year ?? 1970
         let month = components.month ?? 1
         let day = components.day ?? 1
-        return String(format: "CarWithin-%04d-%02d-%02d.txt", year, month, day)
+        return String(format: "xylink-%04d-%02d-%02d.txt", year, month, day)
     }
 
     private func enumerateFiles() -> [LogFile] {
@@ -258,7 +258,7 @@ public final class DiagnosticLogStore {
     }
 
     private static func isDebugFile(_ name: String) -> Bool {
-        name.range(of: #"^CarWithin-[0-9]{4}-[0-9]{2}-[0-9]{2}\.txt$"#, options: .regularExpression) != nil
+        name.range(of: #"^xylink-[0-9]{4}-[0-9]{2}-[0-9]{2}\.txt$"#, options: .regularExpression) != nil
     }
 
     private func readPreviewSync(of fileURL: URL, maxBytes: Int) -> ContentPreview? {

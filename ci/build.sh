@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GitHub Actions macOS runner build for CarMode-Source (CarMode 5.0 reconstruction).
 # Builds the Rust carmode_link static library, generates the Xcode project with XcodeGen,
-# archives CarMode.app unsigned, then signs/packages/releases an ldid IPA.
+# archives xylink.app unsigned, then signs/packages/releases an ldid IPA.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -81,8 +81,8 @@ fi
 
 echo "== phase 3: xcodebuild"
 ( xcodebuild \
-    -project CarMode.xcodeproj \
-    -scheme CarMode \
+    -project xylink.xcodeproj \
+    -scheme xylink \
     -configuration Release \
     -sdk iphoneos \
     -destination 'generic/platform=iOS' \

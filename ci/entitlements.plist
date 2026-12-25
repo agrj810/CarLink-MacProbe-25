@@ -5,13 +5,13 @@
 	<key>get-task-allow</key>
 	<true/>
 	<key>application-identifier</key>
-	<string>CMODE16APP.dev.carmode.carlink</string>
+	<string>CMODE16APP.dev.xylink.carlink</string>
 	<key>com.apple.developer.team-identifier</key>
 	<string>CMODE16APP</string>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>CMODE16APP.dev.carmode.carlink</string>
-		<string>dev.carmode.carlink</string>
+		<string>CMODE16APP.dev.xylink.carlink</string>
+		<string>dev.xylink.carlink</string>
 	</array>
 	<key>com.apple.developer.networking.HotspotConfiguration</key>
 	<true/>

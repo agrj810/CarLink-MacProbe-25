@@ -292,7 +292,7 @@ final class SameDeviceProbe {
         case 0xaa04: finish(CWL("iOS 拒绝了配件认证（0xAA04）"))
         case 0xaa05: authenticated = true; stage(CWL("iOS 已接受配件认证"))
         case 0x1d00:
-            let name = accessoryName ?? configuration?.name ?? "CarMode"
+            let name = accessoryName ?? configuration?.name ?? "xylink"
             let deviceID = accessoryDeviceID ?? configuration?.deviceID ?? ""
             try send(AccessoryMessages.identification(name: name, deviceID: deviceID, wireless: wireless))
         case 0x1d02: identified = true; stage(CWL("iOS 已接受配件识别，正在等待 CarPlay 可用通知"))

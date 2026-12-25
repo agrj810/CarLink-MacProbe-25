@@ -3,8 +3,8 @@ import UIKit
 import AppIntents
 
 @available(iOS 16.0, *)
-struct OpenCarWithinIntent: AppIntent {
-    static let title: LocalizedStringResource = "打开 CarWithin"
+struct OpenXYLinkIntent: AppIntent {
+    static let title: LocalizedStringResource = "打开星愿Link"
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
@@ -38,7 +38,7 @@ struct StopCarPlayIntent: AppIntent {
 }
 
 @available(iOS 16.0, *)
-struct CarWithinShortcuts: AppShortcutsProvider {
+struct XYLinkShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: StartLocalCarPlayIntent(), phrases: [
             "\(.applicationName) 启动本机 CarPlay"

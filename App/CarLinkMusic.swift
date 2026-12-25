@@ -8,7 +8,7 @@ import AVFoundation
 /// - 音源切换、首包或超过 500 ms 无写入时重建编码器与 epoch。
 final class CarLinkMusic {
     private let emit: (Data, Int64) -> Void
-    private let queue = DispatchQueue(label: "CarMode.CarLinkMusic", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "xylink.CarLinkMusic", qos: .userInteractive)
     private let inputFormat: AVAudioFormat
     private let outputFormat: AVAudioFormat
     private var converter: AVAudioConverter?

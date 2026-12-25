@@ -7,7 +7,6 @@
 | [xmz28/CarWithin](https://github.com/xmz28/CarWithin) | CarPlay 接收端核心、配置与设置框架基础（原始署名记录保留于 `CarWithin-NOTICES.txt`） | AGPL-3.0 |
 | [youcci/playport](https://github.com/youcci/playport)、[shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)、[shilapi/xcertplay](https://github.com/shilapi/xcertplay) | MFiSAP、PairSetup、PairVerify、ControlCipher、ScreenStream、AudioStream 等 CarPlay 接收端协议 | GPL-3.0 / GPL-3.0-or-later |
 | [OpenXPlay/OpenXPlay-Stream](https://github.com/OpenXPlay/OpenXPlay-Stream) | oxp-core / oxp-media / oxp-clink（以 Rust 静态库形式嵌入，另有 `carmode_link` crate） | AGPL-3.0-only |
-| [CabinPlay](https://github.com/agrj810/Cabinplay_ios16) | 吉利车标资源（`VehicleIcons/geely.png`）、CarLink IDR 预滚与静态画中画方案参考 | AGPL-3.0-only |
 | [attaswift/BigInt](https://github.com/attaswift/BigInt) v5.4.0 | PairSetup 的 SRP-6a 大整数运算 | MIT |
 
 - 聚合版本对应声明见 `THIRD_PARTY_NOTICES-CarMode.txt`。

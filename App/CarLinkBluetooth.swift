@@ -242,7 +242,7 @@ final class CarLinkBluetooth: NSObject, CBCentralManagerDelegate, CBPeripheralDe
         case .poweredOn:
             if scanRequested, selectedID == nil { beginScan() }
         case .poweredOff, .unauthorized, .unsupported:
-            fail("请开启蓝牙，并在系统设置中允许 CarMode 使用蓝牙。")
+            fail("请开启蓝牙，并在系统设置中允许星愿Link使用蓝牙。")
         default:
             break
         }
@@ -344,7 +344,7 @@ final class CarLinkBluetooth: NSObject, CBCentralManagerDelegate, CBPeripheralDe
         // 原版 ClientInfo：6 个字段，name/model 固定，id/mac 来自 persistentDeviceID()。
         let info: [String: Any] = [
             "id": identity,
-            "name": "CarMode",
+            "name": "xylink",
             "model": "iPhone",
             "mac": identity,
             "band": 1,

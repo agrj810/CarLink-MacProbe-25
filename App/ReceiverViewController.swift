@@ -30,13 +30,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let openNetworkSwitch = UISwitch()
     private enum SoundOutput: Int, CaseIterable {
         // Retain the persisted values so the existing Wi-Fi preference survives this change.
-        case carWithin = 0, phone = 1, browser = 2
+        case xylink = 0, phone = 1, browser = 2
 
         var title: String { [CWL("在接收设备上播放"), CWL("由 iPhone 输出"), CWL("随画面传输（Wi-Fi）")][rawValue] }
 
         var explanation: String {
             switch self {
-            case .carWithin: return CWL("声音由当前接收设备播放，例如 iPad 的扬声器。")
+            case .xylink: return CWL("声音由当前接收设备播放，例如 iPad 的扬声器。")
             case .phone: return CWL("用 iPhone 当前的声音输出。想让车机出声，请先配对并选中车机蓝牙。")
             case .browser: return CWL("由接收画面的设备播放。画面自动播放后，若网页提示「开启声音」，点一下即可。")
             }
@@ -46,9 +46,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         let defaults = UserDefaults.standard
         let receivesOnPad = UIDevice.current.userInterfaceIdiom == .pad
         let legacy: SoundOutput = receivesOnPad && (defaults.object(forKey: "speakerAudio") as? Bool ?? true)
-            ? .carWithin : .phone
+            ? .xylink : .phone
         let saved = (defaults.object(forKey: "soundOutput") as? Int).flatMap(SoundOutput.init(rawValue:)) ?? legacy
-        if saved == .carWithin && !receivesOnPad {
+        if saved == .xylink && !receivesOnPad {
             defaults.set(SoundOutput.phone.rawValue, forKey: "soundOutput")
             return .phone
         }
@@ -188,6 +188,11 @@ private var outputMode: HeadUnitOutput { .carLinkDirect }
     private var carLinkBluetooth: CarLinkBluetooth?
     private weak var carLinkPeerAlert: UIAlertController?
     private var pendingCarLinkHandoff: CarLinkHandoff?
+    private let carLinkGuard = CarLinkDisconnectGuard()
+    private var carLinkGuardStarted = false
+    private var lastCarLinkSSID: String?
+    private var carLinkControlSessionAlive = false
+    private var carLinkTeardownInProgress = false
     private var carLinkDiscoveryGeneration = UUID()
     private var carLinkDiscoveryInProgress = false
     private var carLinkSelectingPeer = false
@@ -240,7 +245,7 @@ private var outputMode: HeadUnitOutput { .carLinkDirect }
 
 
     func handleProjectionURL(_ url: URL) {
-        guard url.scheme?.lowercased() == "carwithin",
+        guard url.scheme?.lowercased() == "xylink",
               url.path.isEmpty, url.query == nil, url.fragment == nil,
               url.user == nil, url.password == nil, url.port == nil else { return }
         switch url.host?.lowercased() {
@@ -340,7 +345,7 @@ override func viewDidAppear(_ animated: Bool) {
 
 override func viewDidLoad() {
         super.viewDidLoad()
-        title = "CarMode CarLink"
+        title = "星愿Link"
         navigationItem.largeTitleDisplayMode = .never
         view.backgroundColor = .systemGroupedBackground
         navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "gearshape.fill"), style: .plain, target: self, action: #selector(toggleSettings))
@@ -375,9 +380,13 @@ override func viewDidLoad() {
         modeControl.addTarget(self, action: #selector(modeChanged), for: .valueChanged)
         connectionHelp.font = .preferredFont(forTextStyle: .body)
         connectionHelp.textColor = .secondaryLabel; connectionHelp.numberOfLines = 0
-        let heroIcon = UIImageView(image: UIImage(systemName: "car.side.fill"))
-        heroIcon.tintColor = .systemBlue
-        heroIcon.contentMode = .scaleAspectFit
+        let heroIcon = UIImageView(image: UIImage(named: "HomeBrandIcon") ?? UIImage(systemName: "car.side.fill"))
+        heroIcon.tintColor = nil
+        heroIcon.contentMode = .scaleAspectFill
+        heroIcon.layer.cornerRadius = 10
+        heroIcon.layer.cornerCurve = .continuous
+        heroIcon.clipsToBounds = true
+        heroIcon.backgroundColor = .secondarySystemBackground
         heroIcon.widthAnchor.constraint(equalToConstant: 48).isActive = true
         heroIcon.heightAnchor.constraint(equalToConstant: 48).isActive = true
         let titleStack = UIStackView(arrangedSubviews: [heroIcon, heading])
@@ -489,6 +498,11 @@ override func viewDidLoad() {
             self?.sameDevice.didConnectControl()
             self?.handleCarLinkControlConnected()
         }
+        receiver.onMediaControlActive = { [weak self] active in
+            guard let self else { return }
+            self.carLinkControlSessionAlive = active
+            self.carLinkGuard.setControlConnected(active)
+        }
         receiver.onControlVerified = { [weak self] in
             self?.sameDevice.didVerifyControl()
             self?.markCarLinkStep(.deviceSession, .active)
@@ -497,6 +511,10 @@ override func viewDidLoad() {
         receiver.onCarLinkState = { [weak self] message in
             guard let self, self.running else { return }
             self.updateCarLinkStatus(message)
+            self.carLinkGuard.notifyCarLinkState(message)
+            if message.contains("车机已就绪") || message.contains("自动重连成功") {
+                self.startCarLinkGuardIfNeeded()
+            }
         }
         receiver.onCarLinkPlaying = { [weak self] in self?.handleCarLinkPlaying() }
         receiver.onCarLinkPairing = { [weak self] request, id in self?.presentCarLinkPairing(request, id: id) }
@@ -531,7 +549,14 @@ override func viewDidLoad() {
         pictureInPicture.onRestore = { [weak self] in
             self?.hideFullscreen()
         }
-        receiver.onFailure = { [weak self] in self?.stop() }
+        receiver.onFailure = { [weak self] in
+            guard let self else { return }
+            if self.running, self.outputMode == .carLinkDirect {
+                self.teardownCarLinkAfterDisconnect(reason: CWL("CarPlay 会话异常结束，CarLink 已断开"))
+            } else {
+                self.stop()
+            }
+        }
         controlBrowser.onLog = { [weak self] in self?.log($0) }
         sameDevice.onStage = { [weak self] message in
             guard let self, self.running, !self.displayedVideo else { return }
@@ -551,13 +576,14 @@ override func viewDidLoad() {
                 }
                 return
             }
-            self.stop()
-            self.statusLabel.text = message
+            self.teardownCarLinkAfterDisconnect(reason: message)
         }
+        carLinkGuard.onLog = { [weak self] message in self?.log(message) }
+        carLinkGuard.onDisconnect = { [weak self] reason in self?.teardownCarLinkAfterDisconnect(reason: reason) }
         wifiPathMonitor.pathUpdateHandler = { [weak self] _ in
             DispatchQueue.main.async { self?.refreshNetworkAddresses() }
         }
-        wifiPathMonitor.start(queue: DispatchQueue(label: "CarWithin.wifiPath"))
+        wifiPathMonitor.start(queue: DispatchQueue(label: "xylink.appWifiPath"))
         loadIdentity()
         loadWiFiPassword()
         modeChanged()
@@ -804,7 +830,7 @@ private func configureDisplay(_ config: inout ReceiverConfiguration) {
             if let channel = handoff.channel, (1...196).contains(channel) {
                 config.wifiChannel = UInt8(channel)
             }
-            config.name = "CarMode"
+            config.name = "xylink"
         }
     }
     @objc private func toggleSettings() { revealSettings() }
@@ -1049,7 +1075,7 @@ private func saveSettings(_ config: ReceiverConfiguration) -> Bool {
         transportProbeButton.isEnabled = false
         transportProbe.stop()
         do {
-            let identifier = "CarWithin-Transport-Probe-\(UUID().uuidString)"
+            let identifier = "xylink-Transport-Probe-\(UUID().uuidString)"
             try transportProbe.start(withIdentifier: identifier, transportType: 2)
             statusLabel.text = CWL("本机传输能力可用")
             log(CWL("CoreAccessories 已创建并发布 protocol-4 iAP2 endpoint"))
@@ -1282,6 +1308,7 @@ private func stop(keepVehicleNavigation: Bool = false, preservingBackgroundAudio
                       preservingProjectionActivity: Bool = false) {
         if !preservingProjectionActivity { endProjectionActivity() }
         localStartupID = nil
+        stopCarLinkGuard()
         CarLinkWiFi.cancel()
         carLinkBluetooth?.stop()
         carLinkBluetooth = nil
@@ -1300,6 +1327,7 @@ private func stop(keepVehicleNavigation: Bool = false, preservingBackgroundAudio
         carLinkPairingAlert?.dismiss(animated: true)
         running = false
         sessionHasVehicleButton = false
+        if !preservingBackgroundAudio { keepAlive.stop() }
         pictureInPicture.stop { [weak self] in
             guard let self, !self.running else { return }
             if !preservingBackgroundAudio { self.keepAlive.stop() }
@@ -1341,16 +1369,8 @@ private func stop(keepVehicleNavigation: Bool = false, preservingBackgroundAudio
 @objc private func modeChanged() {
         if UIDevice.current.userInterfaceIdiom == .phone { modeControl.selectedSegmentIndex = 1 }
         UserDefaults.standard.set(modeControl.selectedSegmentIndex, forKey: "connectionMode")
-        let title = CWL("CarLink 单模版")
-        let headingText = NSMutableAttributedString(string: title)
-        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
-            headingText.append(NSAttributedString(string: "（\(version)）", attributes: [
-                .font: UIFont.monospacedDigitSystemFont(ofSize: 15, weight: .semibold),
-                .foregroundColor: UIColor.secondaryLabel
-            ]))
-        }
-        heading.attributedText = headingText
-        explanation.text = CWL("仅保留 CarLink 路径：通过蓝牙发现车机并自动组网，把本机 CarPlay 投屏到车机。")
+        heading.text = CWL("星愿Link")
+        explanation.text = CWL("通过Carlink把Carplay投屏到吉利星愿")
         connectionHelp.text = CWL("点击启动后自动搜索车机蓝牙并加入车机网络；首次连接请在启动按钮上方输入车机屏幕上的 6 位配对码，配对成功后自动记住车机。")
         refreshNetworkSummary()
         refreshVideoOutputSummary()
@@ -1412,7 +1432,7 @@ private func updatePictureInPicturePolicy() {
     // MARK: Follow the head unit
 
 
-    /// CarPlay 车辆按钮图标：吉利车标（192×192 标准 PNG，取自 CabinPlay VehicleIcons/geely.png）。
+    /// CarPlay 车辆按钮图标：吉利车标（192×192 标准 PNG）。
     private static let carButtonIcon: Data? = {
         let base64 = """
         iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAb+ElEQVR4nO2dW2xUxxnH5+z9frHXa4OxDYSAg40hrjGpk0AupAku
@@ -1550,7 +1570,7 @@ private func updatePictureInPicturePolicy() {
             if !logView.text.isEmpty { logView.scrollRangeToVisible(NSRange(location: logView.text.utf16.count - 1, length: 1)) }
         }
         LocalDiagnosticLog.append("\(timestamp)  \(message)", completion: completion)
-        NSLog("[CarWithin] %@", message)
+        NSLog("[xylink] %@", message)
     }
 }
 
@@ -1767,6 +1787,7 @@ fileprivate func configureSettingsControls() {
     }
 
     private func handleCarLinkControlConnected() {
+        carLinkControlSessionAlive = true
         guard outputMode == .carLinkDirect else { return }
         markCarLinkStep(.controlChannel, .success)
         markCarLinkStep(.deviceSession, .active)
@@ -1790,6 +1811,36 @@ fileprivate func configureSettingsControls() {
             log(CWL("CarLink 已就绪（本机不显示预览）"))
             updatePictureInPicturePolicy()
         }
+        startCarLinkGuardIfNeeded()
+    }
+
+    private func startCarLinkGuardIfNeeded() {
+        guard running, outputMode == .carLinkDirect, !carLinkGuardStarted else { return }
+        carLinkGuardStarted = true
+        carLinkGuard.start(targetSSID: lastCarLinkSSID, controlConnected: carLinkControlSessionAlive)
+        log("车机断连守护已挂载（目标热点 SSID：\(lastCarLinkSSID ?? "未指定")）")
+    }
+
+    private func stopCarLinkGuard() {
+        carLinkGuard.stop()
+        carLinkGuardStarted = false
+    }
+
+    private func teardownCarLinkAfterDisconnect(reason: String) {
+        if !Thread.isMainThread {
+            DispatchQueue.main.async { [weak self] in self?.teardownCarLinkAfterDisconnect(reason: reason) }
+            return
+        }
+        guard !carLinkTeardownInProgress, running || carLinkDiscoveryInProgress else { return }
+        carLinkTeardownInProgress = true
+        defer { carLinkTeardownInProgress = false }
+        log("触发断连清理：\(reason)")
+        stop()
+        carLinkFailurePending = true
+        carLinkProgress.mark(.ready, .failure)
+        carLinkCardStatus.text = reason
+        statusLabel.text = reason
+        log("CarLink 已彻底停止，后台保活与画中画已关闭（保留已配对状态，不自动重连）")
     }
 
     private func handleCarLinkPairingInvalid() {
@@ -1829,7 +1880,7 @@ fileprivate func configureSettingsControls() {
     }
     @objc private func receiverNameChanged() {
         guard !running else { return }
-        UserDefaults.standard.set(nameField.text ?? "CarWithin", forKey: "receiverName")
+        UserDefaults.standard.set(nameField.text ?? "xylink", forKey: "receiverName")
     }
 
     /// Shows settings and, when needed, takes the user to the relevant connection settings.
@@ -1839,8 +1890,6 @@ func revealSettings(wifi: Bool = false, output: Bool = false) {
             if wifi, activeWiFiForm == nil {
                 navigation.popToRootViewController(animated: false)
                 navigation.pushViewController(wifiPage(), animated: true)
-            } else if output {
-                navigation.pushViewController(headUnitPage(), animated: false)
             }
             return
         }
@@ -1853,14 +1902,13 @@ func revealSettings(wifi: Bool = false, output: Bool = false) {
         })
         navigation.presentationController?.delegate = self
         if wifi { navigation.pushViewController(wifiPage(), animated: false) }
-        if output { navigation.pushViewController(headUnitPage(), animated: false) }
         settingsNavigation = navigation
         present(navigation, animated: true)
     }
 
     fileprivate func settingsDismissed() {
         view.endEditing(true)
-        UserDefaults.standard.set(nameField.text ?? "CarWithin", forKey: "receiverName")
+        UserDefaults.standard.set(nameField.text ?? "xylink", forKey: "receiverName")
         saveHeadUnitOutput()
         refreshNetworkSummary(); refreshVideoOutputSummary(); updateVideoAspect()
         updatePictureInPicturePolicy()
@@ -1903,7 +1951,7 @@ private func aboutLinks() -> [SettingsRow] {
                     .guide(CWL("配对端口被拒绝或连接超时"), icon: ("arrow.clockwise", .systemOrange),
                            CWL("确认车机已打开 CarLink 热点后重试；若车机忘记了手机，请在首页「重新配对」输入车机屏幕显示的 6 位配对码。")),
                     .guide(CWL("行车中偶发断联"), icon: ("exclamationmark.circle", .systemOrange),
-                           CWL("App 会自动尝试重连 CarLink；若多次重连仍未恢复，请确认车机和 iPhone 仍在同一 Wi-Fi，再回到车机 CarLink 页面重试。"))
+                           CWL("车机 Wi-Fi 或蓝牙断开时会自动停止 CarLink 并关闭后台保活，不做后台自动重连；再次使用时回到车机 CarLink 页面，点击首页启动即可。"))
                 ])
             ]
         }
@@ -1917,18 +1965,11 @@ private func aboutLinks() -> [SettingsRow] {
 
 fileprivate func rootSettingsPage() -> SettingsPageController {
         page(CWL("设置")) { [unowned self] in
-            var connection: [SettingsRow] = [
+            let connection: [SettingsRow] = [
                 .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() }
             ]
-            if needsNetworkDetails {
-                connection.append(.page(CWL("Wi-Fi 与网络"), icon: ("wifi", .systemBlue), detail: { [unowned self] in
-                    self.running || self.waitingForNetwork ? nil : CWL("添加")
-                }) { [unowned self] in self.wifiForm(adding: true) })
-            }
-            connection.append(.page(CWL("Wi-Fi 预设"), icon: ("list.bullet", .systemBlue), detail: { WiFiPresetStore.selected()?.ssid ?? CWL("未选择") }) { [unowned self] in self.presetsPage() })
-            connection.append(.page(CWL("输出设置"), icon: ("slider.horizontal.3", .systemGray)) { [unowned self] in self.headUnitPage() })
             return [
-                SettingsSection(CWL("连接与输出"), connection),
+                SettingsSection(CWL("连接"), connection),
                 SettingsSection("CarPlay", [
                     .page(CWL("车辆名称与按钮"), icon: ("car.fill", .systemBlue)) { [unowned self] in self.vehiclePage() },
                     .page(CWL("画面"), icon: ("rectangle.on.rectangle", .systemGreen), detail: { [unowned self] in
@@ -1938,7 +1979,7 @@ fileprivate func rootSettingsPage() -> SettingsPageController {
                     .page(CWL("声音"), icon: ("speaker.wave.2.fill", .systemOrange), detail: { CWL("iPhone 输出") }) { [unowned self] in self.soundPage() },
                     .control(CWL("驾驶位"), icon: ("steeringwheel", .systemTeal), driveControl)
                 ]),
-                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › CarMode CarLink」中打开「锁定时允许 CarPlay」。画中画仅显示保活卡片，车机画面不受影响。"), [
+                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › 星愿Link」中打开「锁定时允许 CarPlay」。画中画仅显示保活卡片，车机画面不受影响。"), [
                     .control(CWL("锁屏与后台继续运行"), icon: ("lock.fill", .systemPurple), keepAliveSwitch),
                     .control(CWL("画中画开启时机"), icon: ("pip.fill", .systemIndigo), pictureInPictureTiming)
                 ]),
@@ -2247,29 +2288,6 @@ fileprivate func vehiclePage() -> SettingsPageController {
 
     // MARK: 输出方式
 
-fileprivate func headUnitPage() -> SettingsPageController {
-        page(CWL("输出设置")) { [unowned self] in self.carLinkDirectSections() }
-    }
-
-
-
-    #if !targetEnvironment(macCatalyst)
-    #endif
-
-
-private func headUnitConnectionSections() -> [SettingsSection] { carLinkDirectSections() }
-
-
-
-
-private func carLinkDirectSections() -> [SettingsSection] {
-        [
-            SettingsSection("CarLink", footer: CWL("CarLink 通过蓝牙自动发现车机并请求 iOS 自动加入车机 Wi-Fi，无需手动填写 IP、连接目标或网关。\n\n首次配对请在首页“启动 CarLink 连接”上方输入车机屏幕显示的 6 位配对码；配对成功后自动记住车机并显示“已配对”。\n\nPowered by OpenXPlay."), [
-                .note(carLinkStatus)
-            ])
-        ]
-    }
-
     private func presentCarLinkPeerPicker(_ peers: [CarLinkBluetooth.Peer]) {
         guard carLinkDiscoveryInProgress, peers.count > 1 else { return }
         if let existing = carLinkPeerAlert, existing.presentingViewController != nil {
@@ -2391,8 +2409,8 @@ private func carLinkDirectSections() -> [SettingsSection] {
         // only after NativeReceiver is listening and binds the session below.
         let earlyChannel = handoff.channel.flatMap { (1...196).contains($0) ? UInt8($0) : nil } ?? 36
         if let identity, let wifi = try? AccessoryMessages.WiFi(ssid: handoff.ssid, password: handoff.psk, channel: earlyChannel) {
-            log("CarLink 提前建立本机配件会话（CarMode，Wi-Fi 回环）")
-            sameDevice.startWireless(name: "CarMode", deviceID: ReceiverConfiguration.persistentDeviceID(),
+            log("CarLink 提前建立本机配件会话（xylink，Wi-Fi 回环）")
+            sameDevice.startWireless(name: "xylink", deviceID: ReceiverConfiguration.persistentDeviceID(),
                                      wifi: wifi, identity: identity, expectsLocalControl: true,
                                      retryStalledControl: true, deferStartupTimeouts: true)
         }
@@ -2419,6 +2437,7 @@ private func carLinkDirectSections() -> [SettingsSection] {
                     let ready = CWL("CarLink 系统组网路由已就绪，开始车机认证")
                     self.log(ready)
                     self.pendingCarLinkHandoff = handoff
+                    if !handoff.ssid.isEmpty { self.lastCarLinkSSID = handoff.ssid }
                     self.carLinkDiscoveryInProgress = false
                     self.waitingForNetwork = false
                     self.carLinkBluetooth = nil
@@ -2701,7 +2720,7 @@ private func diagnosticsSection() -> SettingsSection {
             icon.heightAnchor.constraint(equalTo: icon.widthAnchor)
         ])
         let name = UILabel()
-        name.text = "CarMode CarLink"
+        name.text = "星愿Link"
         name.font = .preferredFont(forTextStyle: .title2)
         name.adjustsFontForContentSizeCategory = true
         name.accessibilityTraits.insert(.header)
@@ -2711,7 +2730,7 @@ private func diagnosticsSection() -> SettingsSection {
         version.textColor = .secondaryLabel
         version.adjustsFontForContentSizeCategory = true
         let introduction = UILabel()
-        introduction.text = CWL("在 iPhone 上启动 CarPlay，通过 CarLink 连接吉利星愿车机并查看、操控画面与声音。")
+        introduction.text = CWL("通过Carlink把Carplay投屏到吉利星愿")
         introduction.font = .preferredFont(forTextStyle: .subheadline)
         introduction.textColor = .secondaryLabel
         introduction.adjustsFontForContentSizeCategory = true

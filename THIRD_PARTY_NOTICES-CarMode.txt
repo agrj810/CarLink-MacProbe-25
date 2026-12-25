@@ -27,16 +27,7 @@ removed from this target.
    dual-voice/microphone bridging. Bundled dependency terms for oxp-clink remain
    under OpenXPlay-Stream and its upstream dependencies.
 
-4. CabinPlay (AGPL-3.0-only)
-   Project: https://github.com/agrj810/Cabinplay_ios16
-   Copyright (C) 2026 CabinPlay.org
-   Used for: Geely brand button icon resource (VehicleIcons/geely.png, 192x192 PNG),
-   and reference for CarLink IDR pre-roll (instead of forceKeyFrame) and the
-   video-call-style static keep-alive PiP approach. The combined iOS target is
-   distributed under AGPL-3.0 terms consistent with these components.
-   (Geely logo trademark rights belong to Zhejiang Geely Holding Group / Geely Auto.)
-
-5. BigInt v5.4.0 (MIT)
+4. BigInt v5.4.0 (MIT)
    Project: https://github.com/attaswift/BigInt
    Sources are vendored under Sources/TDSCarKitCore/Vendor/BigInt and used by
    PairSetup SRP-6a. MIT license text: ThirdParty/BigInt-LICENSE.md.
